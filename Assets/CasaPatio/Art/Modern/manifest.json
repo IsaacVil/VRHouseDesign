@@ -1,0 +1,1733 @@
+{
+ "items": [
+  {
+   "source": "abo",
+   "id": "B07B4N273D",
+   "label": "Rivet Edgewest low armchair",
+   "size": [
+    0.963,
+    0.861,
+    0.866
+   ],
+   "triangles": 5999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/armchair_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/armchair_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.093,
+     "smoothness": 0.327,
+     "transparent": false
+    }
+   ],
+   "name": "armchair"
+  },
+  {
+   "source": "abo",
+   "id": "B07HSGGG51",
+   "label": "Rivet contemporary abstract print",
+   "size": [
+    0.889,
+    0.889,
+    0.038
+   ],
+   "triangles": 468,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/art_abstract_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/art_abstract_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.001,
+     "smoothness": 0.05,
+     "transparent": false
+    }
+   ],
+   "name": "art_abstract"
+  },
+  {
+   "source": "abo",
+   "id": "B073P1BJ8J",
+   "label": "Rivet abstract black-and-white print",
+   "size": [
+    0.957,
+    0.66,
+    0.019
+   ],
+   "triangles": 176,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/art_black_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/art_black_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.001,
+     "smoothness": 0.123,
+     "transparent": false
+    }
+   ],
+   "name": "art_black"
+  },
+  {
+   "source": "abo",
+   "id": "B075HRFFRL",
+   "label": "Rivet abstract city skyline",
+   "size": [
+    1.016,
+    0.762,
+    0.038
+   ],
+   "triangles": 2000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/art_city_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/art_city_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.027,
+     "smoothness": 0.243,
+     "transparent": false
+    }
+   ],
+   "name": "art_city"
+  },
+  {
+   "source": "abo",
+   "id": "B075ZBW1NL",
+   "label": "Rivet mid-century counter stool",
+   "size": [
+    0.454,
+    0.83,
+    0.473
+   ],
+   "triangles": 5000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/bar_stool_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/bar_stool_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.362,
+     "smoothness": 0.557,
+     "transparent": false
+    }
+   ],
+   "name": "bar_stool"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4SC9RP",
+   "label": "Stone & Beam contemporary bench",
+   "size": [
+    1.488,
+    0.488,
+    0.479
+   ],
+   "triangles": 3999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/bed_bench_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/bed_bench_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.363,
+     "smoothness": 0.11,
+     "transparent": false
+    }
+   ],
+   "name": "bed_bench"
+  },
+  {
+   "source": "abo",
+   "id": "B075Z1NM6N",
+   "label": "Rivet Stark modern bed",
+   "size": [
+    1.566,
+    1.165,
+    2.117
+   ],
+   "triangles": 9000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/bed_guest_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/bed_guest_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.003,
+     "smoothness": 0.411,
+     "transparent": false
+    }
+   ],
+   "name": "bed_guest"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4W5TZF",
+   "label": "Stone & Beam contemporary bed, walnut + upholstered headboard",
+   "size": [
+    1.502,
+    1.135,
+    2.107
+   ],
+   "triangles": 10000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/bed_master_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/bed_master_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.129,
+     "smoothness": 0.185,
+     "transparent": false
+    }
+   ],
+   "name": "bed_master"
+  },
+  {
+   "source": "own",
+   "id": "bollard",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.13,
+    0.62,
+    0.13
+   ],
+   "triangles": 324,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.06,
+      0.065,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.35,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.95,
+      0.92,
+      0.85,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.3,
+     "transparent": false,
+     "emissive": true
+    }
+   ],
+   "name": "bollard"
+  },
+  {
+   "source": "own",
+   "id": "cloud_a",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    19.553,
+    4.566,
+    6.956
+   ],
+   "triangles": 160,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.0,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "cloud_a"
+  },
+  {
+   "source": "own",
+   "id": "cloud_b",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    13.275,
+    4.773,
+    6.725
+   ],
+   "triangles": 100,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.0,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "cloud_b"
+  },
+  {
+   "source": "own",
+   "id": "cloud_c",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    19.995,
+    5.107,
+    7.41
+   ],
+   "triangles": 160,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.0,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "cloud_c"
+  },
+  {
+   "source": "abo",
+   "id": "B075Z85K2F",
+   "label": "Stone & Beam coffee table, wood + metal",
+   "size": [
+    1.4,
+    0.44,
+    0.8
+   ],
+   "triangles": 2192,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/coffee_table_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/coffee_table_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.163,
+     "smoothness": 0.324,
+     "transparent": false
+    }
+   ],
+   "name": "coffee_table"
+  },
+  {
+   "source": "own",
+   "id": "counter_sink",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.9,
+    0.26,
+    0.62
+   ],
+   "triangles": 1120,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.86,
+      0.85,
+      0.82,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.62,
+      0.62,
+      0.6,
+      1
+     ],
+     "metallic": 1.0,
+     "smoothness": 0.62,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.03,
+      0.03,
+      0.03,
+      1
+     ],
+     "metallic": 0.8,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "counter_sink"
+  },
+  {
+   "source": "abo",
+   "id": "B07MKQNY5G",
+   "label": "AmazonBasics modern low-back office chair",
+   "size": [
+    0.557,
+    0.78,
+    0.531
+   ],
+   "triangles": 5000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/desk_chair_guest_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/desk_chair_guest_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.232,
+     "smoothness": 0.597,
+     "transparent": false
+    }
+   ],
+   "name": "desk_chair_guest"
+  },
+  {
+   "source": "abo",
+   "id": "B076Z2X6M5",
+   "label": "Rivet Vibe swivel office chair",
+   "size": [
+    0.628,
+    0.76,
+    0.623
+   ],
+   "triangles": 5102,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/desk_chair_master_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/desk_chair_master_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.113,
+     "smoothness": 0.166,
+     "transparent": false
+    }
+   ],
+   "name": "desk_chair_master"
+  },
+  {
+   "source": "abo",
+   "id": "B079HXWXXD",
+   "label": "Movian Havel desk",
+   "size": [
+    0.979,
+    0.723,
+    0.491
+   ],
+   "triangles": 6000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/desk_guest_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/desk_guest_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.019,
+     "smoothness": 0.595,
+     "transparent": false
+    }
+   ],
+   "name": "desk_guest"
+  },
+  {
+   "source": "abo",
+   "id": "B075ZBW1SN",
+   "label": "Rivet Ventura mid-century desk",
+   "size": [
+    1.277,
+    0.758,
+    0.612
+   ],
+   "triangles": 5494,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/desk_master_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/desk_master_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.019,
+     "smoothness": 0.635,
+     "transparent": false
+    }
+   ],
+   "name": "desk_master"
+  },
+  {
+   "source": "own",
+   "id": "dimmer_knob",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.034,
+    0.034,
+    0.019
+   ],
+   "triangles": 136,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.62,
+      0.62,
+      0.6,
+      1
+     ],
+     "metallic": 1.0,
+     "smoothness": 0.62,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.06,
+      0.065,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.35,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "dimmer_knob"
+  },
+  {
+   "source": "abo",
+   "id": "B07B7BGYVB",
+   "label": "Rivet Ferry modern dining chair",
+   "size": [
+    0.448,
+    0.864,
+    0.56
+   ],
+   "triangles": 3000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/dining_chair_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/dining_chair_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.016,
+     "smoothness": 0.434,
+     "transparent": false
+    }
+   ],
+   "name": "dining_chair"
+  },
+  {
+   "source": "abo",
+   "id": "B07QGWMTDY",
+   "label": "Rivet Fulton modern dining table",
+   "size": [
+    1.803,
+    0.762,
+    0.991
+   ],
+   "triangles": 7999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/dining_table_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/dining_table_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.061,
+     "smoothness": 0.338,
+     "transparent": false
+    }
+   ],
+   "name": "dining_table"
+  },
+  {
+   "source": "own",
+   "id": "faucet_bath",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.101,
+    0.328,
+    0.195
+   ],
+   "triangles": 844,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.03,
+      0.03,
+      0.03,
+      1
+     ],
+     "metallic": 0.8,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "faucet_bath"
+  },
+  {
+   "source": "own",
+   "id": "faucet_kitchen",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.126,
+    0.46,
+    0.284
+   ],
+   "triangles": 1036,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.03,
+      0.03,
+      0.03,
+      1
+     ],
+     "metallic": 0.8,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "faucet_kitchen"
+  },
+  {
+   "source": "abo",
+   "id": "B073755HVS",
+   "label": "Stone & Beam arc floor lamp",
+   "size": [
+    0.493,
+    1.927,
+    1.424
+   ],
+   "triangles": 5000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/floor_lamp_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/floor_lamp_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.013,
+     "smoothness": 0.28,
+     "transparent": false
+    }
+   ],
+   "name": "floor_lamp"
+  },
+  {
+   "source": "abo",
+   "id": "B07HSBDCX8",
+   "label": "Stone & Beam Rylee wooden bench",
+   "size": [
+    1.698,
+    0.431,
+    0.378
+   ],
+   "triangles": 1624,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/garden_bench_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/garden_bench_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.004,
+     "smoothness": 0.298,
+     "transparent": false
+    }
+   ],
+   "name": "garden_bench"
+  },
+  {
+   "source": "own",
+   "id": "kitchen_blender",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.176,
+    0.424,
+    0.19
+   ],
+   "triangles": 800,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.06,
+      0.065,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.35,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.03,
+      0.03,
+      0.03,
+      1
+     ],
+     "metallic": 0.8,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.25,
+      0.3,
+      0.32,
+      0.45
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.92,
+     "transparent": true,
+     "emissive": false
+    }
+   ],
+   "name": "kitchen_blender"
+  },
+  {
+   "source": "polyhaven",
+   "id": "mid_century_lounge_chair",
+   "label": "Mid Century Lounge Chair",
+   "size": [
+    1.009,
+    1.169,
+    1.19
+   ],
+   "triangles": 6148,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/lounge_chair_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/lounge_chair_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.129,
+     "smoothness": 0.398,
+     "transparent": false
+    }
+   ],
+   "name": "lounge_chair"
+  },
+  {
+   "source": "polyhaven",
+   "id": "modern_coffee_table_01",
+   "label": "Modern Coffee Table 01",
+   "size": [
+    0.6,
+    0.39,
+    1.202
+   ],
+   "triangles": 4504,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/lounge_table_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/lounge_table_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.484,
+     "smoothness": 0.516,
+     "transparent": false
+    }
+   ],
+   "name": "lounge_table"
+  },
+  {
+   "source": "abo",
+   "id": "B07RNMNGYF",
+   "label": "AmazonBasics rectangular wall mirror",
+   "size": [
+    0.609,
+    0.914,
+    0.04
+   ],
+   "triangles": 2000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/mirror_frame_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/mirror_frame_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.329,
+     "smoothness": 0.623,
+     "transparent": false
+    }
+   ],
+   "name": "mirror_frame"
+  },
+  {
+   "source": "abo",
+   "id": "B07QD6TXWS",
+   "label": "Rivet Claremont nightstand",
+   "size": [
+    0.571,
+    0.609,
+    0.407
+   ],
+   "triangles": 3000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/nightstand_guest_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/nightstand_guest_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.079,
+     "smoothness": 0.322,
+     "transparent": false
+    }
+   ],
+   "name": "nightstand_guest"
+  },
+  {
+   "source": "abo",
+   "id": "B075X3WD5T",
+   "label": "Rivet mid-century nightstand",
+   "size": [
+    0.564,
+    0.584,
+    0.441
+   ],
+   "triangles": 3272,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/nightstand_master_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/nightstand_master_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.411,
+     "smoothness": 0.542,
+     "transparent": false
+    }
+   ],
+   "name": "nightstand_master"
+  },
+  {
+   "source": "abo",
+   "id": "B07376VCCS",
+   "label": "Rivet Eclipse 5-globe pendant",
+   "size": [
+    0.863,
+    0.869,
+    0.299
+   ],
+   "triangles": 4999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/pendant_globes_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/pendant_globes_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.579,
+     "smoothness": 0.564,
+     "transparent": false
+    }
+   ],
+   "name": "pendant_globes"
+  },
+  {
+   "source": "abo",
+   "id": "B0825CLV7M",
+   "label": "Rivet Scandinavian pendant",
+   "size": [
+    0.125,
+    1.798,
+    0.125
+   ],
+   "triangles": 2999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/pendant_kitchen_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/pendant_kitchen_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.106,
+     "smoothness": 0.744,
+     "transparent": false
+    }
+   ],
+   "name": "pendant_kitchen"
+  },
+  {
+   "source": "sketchfab",
+   "id": "f1d00e42150f46b18fd4876a252c3e1c",
+   "label": "minecraft tuxedo cat, JohnElkes (CC BY 4.0)",
+   "size": [
+    0.263,
+    0.139,
+    0.782
+   ],
+   "triangles": 264,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Pets/pet_cat.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.08,
+     "transparent": false,
+     "emissive": false,
+     "pixel": true
+    }
+   ],
+   "name": "pet_cat"
+  },
+  {
+   "source": "own",
+   "id": "pet_pomeranian",
+   "label": "Modelado propio estilo Minecraft (Tools/model_pets.py)",
+   "size": [
+    0.255,
+    0.238,
+    0.553
+   ],
+   "triangles": 132,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Pets/pet_pomeranian.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.08,
+     "transparent": false,
+     "emissive": false,
+     "pixel": true
+    }
+   ],
+   "name": "pet_pomeranian"
+  },
+  {
+   "source": "own",
+   "id": "pet_schnauzer",
+   "label": "Modelado propio estilo Minecraft (Tools/model_pets.py)",
+   "size": [
+    0.209,
+    0.554,
+    0.623
+   ],
+   "triangles": 120,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Pets/pet_schnauzer.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.08,
+     "transparent": false,
+     "emissive": false,
+     "pixel": true
+    }
+   ],
+   "name": "pet_schnauzer"
+  },
+  {
+   "source": "own",
+   "id": "pet_shihtzu",
+   "label": "Modelado propio estilo Minecraft (Tools/model_pets.py)",
+   "size": [
+    0.354,
+    0.519,
+    0.668
+   ],
+   "triangles": 180,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Pets/pet_shihtzu.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.08,
+     "transparent": false,
+     "emissive": false,
+     "pixel": true
+    }
+   ],
+   "name": "pet_shihtzu"
+  },
+  {
+   "source": "polyhaven",
+   "id": "potted_plant_02",
+   "label": "Potted Plant 02",
+   "size": [
+    0.701,
+    0.842,
+    0.658
+   ],
+   "triangles": 9000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/plant_floor_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/plant_floor_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.543,
+     "smoothness": 0.457,
+     "transparent": false
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/plant_floor_1_albedo.png",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/plant_floor_1_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.394,
+     "smoothness": 0.606,
+     "transparent": true
+    }
+   ],
+   "name": "plant_floor"
+  },
+  {
+   "source": "polyhaven",
+   "id": "potted_plant_04",
+   "label": "Potted Plant 04",
+   "size": [
+    0.168,
+    0.268,
+    0.185
+   ],
+   "triangles": 3999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/plant_small_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/plant_small_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.003,
+     "smoothness": 0.501,
+     "transparent": false
+    }
+   ],
+   "name": "plant_small"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4WH6NM",
+   "label": "Rivet contemporary rug",
+   "size": [
+    2.341,
+    0.03,
+    1.609
+   ],
+   "triangles": 3999,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/rug_bedroom_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/rug_bedroom_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.001,
+     "smoothness": 0.27,
+     "transparent": false
+    }
+   ],
+   "name": "rug_bedroom"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4ZBR55",
+   "label": "Rivet contemporary herringbone rug",
+   "size": [
+    2.235,
+    0.008,
+    1.6
+   ],
+   "triangles": 4000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/rug_brisa_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/rug_brisa_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.004,
+     "smoothness": 0.19,
+     "transparent": false
+    }
+   ],
+   "name": "rug_brisa"
+  },
+  {
+   "source": "abo",
+   "id": "B07B51WSNJ",
+   "label": "Rivet geometric rug",
+   "size": [
+    2.44,
+    0.008,
+    1.524
+   ],
+   "triangles": 2208,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/rug_sol_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/rug_sol_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.007,
+     "smoothness": 0.189,
+     "transparent": false
+    }
+   ],
+   "name": "rug_sol"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4G5QD4",
+   "label": "Rivet Edgewest low sofa, navy",
+   "size": [
+    2.217,
+    0.874,
+    0.859
+   ],
+   "triangles": 8000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/sofa_brisa_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/sofa_brisa_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.149,
+     "transparent": false
+    }
+   ],
+   "name": "sofa_brisa"
+  },
+  {
+   "source": "abo",
+   "id": "B07B4ML473",
+   "label": "Rivet Edgewest low sofa, charcoal",
+   "size": [
+    2.253,
+    0.881,
+    0.876
+   ],
+   "triangles": 8000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/sofa_sol_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/sofa_sol_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.031,
+     "smoothness": 0.243,
+     "transparent": false
+    }
+   ],
+   "name": "sofa_sol"
+  },
+  {
+   "source": "own",
+   "id": "switch_plate",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.086,
+    0.15,
+    0.009
+   ],
+   "triangles": 188,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.86,
+      0.86,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.45,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "switch_plate"
+  },
+  {
+   "source": "own",
+   "id": "switch_rocker",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.04,
+    0.05,
+    0.01
+   ],
+   "triangles": 188,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.86,
+      0.86,
+      0.84,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.45,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "switch_rocker"
+  },
+  {
+   "source": "abo",
+   "id": "B07HK3TMH8",
+   "label": "Rivet modern table lamp",
+   "size": [
+    0.291,
+    0.429,
+    0.291
+   ],
+   "triangles": 2499,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/table_lamp_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/table_lamp_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.106,
+     "smoothness": 0.547,
+     "transparent": false
+    }
+   ],
+   "name": "table_lamp"
+  },
+  {
+   "source": "abo",
+   "id": "B075X1T52N",
+   "label": "Rivet glass globe table lamp",
+   "size": [
+    0.21,
+    0.552,
+    0.251
+   ],
+   "triangles": 2500,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/table_lamp_globe_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/table_lamp_globe_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.913,
+     "smoothness": 0.596,
+     "transparent": false
+    }
+   ],
+   "name": "table_lamp_globe"
+  },
+  {
+   "source": "polyhaven",
+   "id": "outdoor_table_chair_set_01",
+   "label": "Outdoor Table Chair Set 01",
+   "size": [
+    0.742,
+    0.859,
+    1.718
+   ],
+   "triangles": 7998,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/terrace_set_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/terrace_set_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.263,
+     "smoothness": 0.293,
+     "transparent": false
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/terrace_set_1_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/terrace_set_1_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.398,
+     "smoothness": 0.388,
+     "transparent": false
+    }
+   ],
+   "name": "terrace_set"
+  },
+  {
+   "source": "own",
+   "id": "toilet",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.36,
+    0.448,
+    0.56
+   ],
+   "triangles": 992,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.92,
+      0.92,
+      0.9,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.82,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.8,
+      0.8,
+      0.8,
+      1
+     ],
+     "metallic": 1.0,
+     "smoothness": 0.86,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "toilet"
+  },
+  {
+   "source": "abo",
+   "id": "B07RMZ5TG6",
+   "label": "AmazonBasics TV stand 150 cm",
+   "size": [
+    1.5,
+    0.53,
+    0.4
+   ],
+   "triangles": 5216,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/tv_console_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/tv_console_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.006,
+     "smoothness": 0.49,
+     "transparent": false
+    }
+   ],
+   "name": "tv_console"
+  },
+  {
+   "source": "own",
+   "id": "vessel_sink",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.5,
+    0.129,
+    0.38
+   ],
+   "triangles": 848,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.92,
+      0.92,
+      0.9,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.82,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.8,
+      0.8,
+      0.8,
+      1
+     ],
+     "metallic": 1.0,
+     "smoothness": 0.86,
+     "transparent": false,
+     "emissive": false
+    }
+   ],
+   "name": "vessel_sink"
+  },
+  {
+   "source": "own",
+   "id": "wall_sconce",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.09,
+    0.172,
+    0.145
+   ],
+   "triangles": 480,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.03,
+      0.03,
+      0.03,
+      1
+     ],
+     "metallic": 0.8,
+     "smoothness": 0.55,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.95,
+      0.92,
+      0.85,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.3,
+     "transparent": false,
+     "emissive": true
+    }
+   ],
+   "name": "wall_sconce"
+  },
+  {
+   "source": "abo",
+   "id": "B07GFS1VB6",
+   "label": "Movian Kolva sliding-door wardrobe",
+   "size": [
+    1.78,
+    1.96,
+    0.629
+   ],
+   "triangles": 5000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/wardrobe_guest_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/wardrobe_guest_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.169,
+     "smoothness": 0.106,
+     "transparent": false
+    }
+   ],
+   "name": "wardrobe_guest"
+  },
+  {
+   "source": "abo",
+   "id": "B07JGY5LPJ",
+   "label": "Movian Loue sliding-door wardrobe",
+   "size": [
+    1.83,
+    2.02,
+    0.6
+   ],
+   "triangles": 5000,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/wardrobe_master_0_albedo.jpg",
+     "normal": "Assets/CasaPatio/Art/Modern/Textures/wardrobe_master_0_normal.jpg",
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.065,
+     "smoothness": 0.398,
+     "transparent": false
+    }
+   ],
+   "name": "wardrobe_master"
+  },
+  {
+   "source": "own",
+   "id": "washer",
+   "label": "Modelado propio (Tools/model_fixtures.py)",
+   "size": [
+    0.7,
+    1.0,
+    0.756
+   ],
+   "triangles": 1936,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.88,
+      0.89,
+      0.89,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.7,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.06,
+      0.065,
+      0.07,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.35,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.8,
+      0.8,
+      0.8,
+      1
+     ],
+     "metallic": 1.0,
+     "smoothness": 0.86,
+     "transparent": false,
+     "emissive": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.25,
+      0.3,
+      0.32,
+      0.45
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.92,
+     "transparent": true,
+     "emissive": false
+    }
+   ],
+   "name": "washer"
+  }
+ ]
+}

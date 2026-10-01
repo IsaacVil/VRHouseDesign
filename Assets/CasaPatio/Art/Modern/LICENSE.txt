@@ -1,0 +1,15 @@
+Modern furniture used in Entre Patios
+
+Amazon Berkeley Objects (ABO) 3D models
+  Credit: Amazon.com
+  License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+  https://creativecommons.org/licenses/by-nc/4.0/
+  Source: https://amazon-berkeley-objects.s3.amazonaws.com/index.html
+  Models were decimated and re-exported; ids are listed in Tools/modern_furniture.json.
+
+Poly Haven models (lounge_chair, lounge_table, terrace_set, plant_floor, plant_small)
+  License: CC0 1.0 Universal (public domain)
+  Source: https://polyhaven.com
+
+Fixtures (toilet, vessel_sink, faucet_bath, counter_sink, faucet_kitchen, washer, kitchen_blender)
+  Modeled for this project by Tools/model_fixtures.py.

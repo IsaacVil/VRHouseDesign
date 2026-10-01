@@ -1,0 +1,22 @@
+Dimensiones reales en metros. 1 unidad Unity = 1 m. Planta del prototipo ×1.7 en horizontal; entrepiso 3,00 m.
+PASS Cama principal, largo = 2.108 m (esperado 2.00–2.20)
+PASS Cama secundaria, largo = 2.117 m (esperado 2.00–2.20)
+PASS Mesa de comedor, altura = 0.762 m (esperado 0.72–0.78)
+PASS Escritorio, altura = 0.758 m (esperado 0.72–0.78)
+PASS Sofá, profundidad = 0.876 m (esperado 0.80–1.00)
+PASS Silla de comedor, altura = 0.864 m (esperado 0.80–0.95)
+PASS Ropero principal, altura = 2.020 m (esperado 1.90–2.20)
+PASS Clóset principal, ancho total = 3.660 m (esperado 3.40–4.00)
+PASS Encimera de cocina, altura = 0.900 m (esperado 0.88–0.92)
+PASS Inodoro, altura de asiento = 0.448 m (esperado 0.40–0.48)
+PASS Puerta Puerta de entrada, hoja = 0.930 m (esperado 0.75–1.00)
+PASS Puerta Dormitorio principal, hoja = 0.880 m (esperado 0.75–1.00)
+PASS Puerta Dormitorio secundario, hoja = 0.830 m (esperado 0.75–1.00)
+PASS Puerta Baño, hoja = 0.780 m (esperado 0.75–1.00)
+PASS Puerta Lavandería, hoja = 0.930 m (esperado 0.75–1.00)
+PASS Puerta Salida a terraza, hoja = 0.880 m (esperado 0.75–1.00)
+PASS Baño, ancho libre = 2.210 m (esperado 2.00–2.60)
+PASS Baño, largo libre = 3.655 m (esperado 3.20–4.00)
+01 · CASA SOL: planta ×1.7 en horizontal; planta alta +3,00 m; escalera original presente.
+02 · CASA BRISA: planta ×1.7 en horizontal; planta alta +3,00 m; escalera original presente.
+PASS escala humana verificada

@@ -1,0 +1,152 @@
+PASS Environment loaded
+PASS Interactables loaded
+PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Puerta de entrada
+PASS Door opens: Salida a terraza
+PASS Door opens: Puerta de entrada
+PASS Door opens: Dormitorio principal
+PASS Door opens: Dormitorio principal
+PASS Door opens: Dormitorio principal
+PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Dormitorio secundario
+PASS Door opens: Baño
+PASS Door opens: Dormitorio secundario
+PASS Door opens: Dormitorio principal
+PASS Door opens: Lavandería
+PASS Door opens: Baño
+PASS Door opens: Dormitorio secundario
+PASS Door opens: Dormitorio secundario
+PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Salida a terraza
+PASS Door opens: Puerta de entrada
+PASS Door opens: Puerta de entrada
+PASS Door opens: Salida a terraza
+PASS Door opens: Salida a terraza
+PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Baño
+PASS Door opens: Lavandería
+PASS Door opens: Lavandería
+PASS Door opens: Baño
+PASS Door opens: Lavandería
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Blind slats are not static-batched
+PASS Blind changes
+PASS Switch turns light off and on: Luz · Baño y pasillo
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Dormitorio principal
+PASS Switch turns light off and on: Luz · Dormitorio principal
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Dormitorio principal
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Baño y pasillo
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Dormitorio principal
+PASS Switch turns light off and on: Luz · Baño y pasillo
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Baño y pasillo
+PASS Switch turns light off and on: Luz · Cocina
+PASS Dimmer lowers intensity
+PASS Clouds drift with the wind (10.2 m in 2 s)
+PASS Time of day advances on its own (10.022 -> 10.099)
+PASS Rain is silent before it is turned on
+PASS Rain particles and audio start
+PASS Rain audio and particles stop
+PASS Day preset music 0
+PASS Day preset music 1
+PASS Day preset music 2
+PASS Day preset music 3
+PASS Music mute
+PASS TV video playback
+PASS TV pause
+PASS Pet can be pointed at and responds: Acariciar a Mochi
+PASS Pet can be pointed at and responds: Acariciar a Canela
+PASS Pet can be pointed at and responds: Acariciar a Rukia
+PASS Pet can be pointed at and responds: Acariciar a Max
+PASS Drone view flies over the houses (head at 15.2 m)
+PASS Drone view returns to the ground
+PASS Hidden button plays its song and pauses the music
+PASS Hidden button stops the song and the music resumes
+PASS Tour station 0
+PASS Tour station 1
+PASS Tour station 2
+PASS Tour station 3
+PASS Tour station 4
+PASS Tour station 5
+PASS Tour station 6
+PASS Tour station 7
+PASS Tour station 8
+PASS Tour station 9
+PASS Tour station 10
+PASS Tour station 11
+PASS Tour station 12
+PASS Tour station 13
+PASS Tour station 14
+PASS Tour station 15
+PASS Tour station 16
+PASS Tour station 17
+PASS Tour station 18
+PASS Tour station 19
+PASS Tour station 20
+PASS Tour station 21
+PASS Tour station 22
+PASS Tour station 23
+PASS Tour station 24
+PASS Tour station 25
+PASS Tour station 26
+PASS Tour station 27
+PASS Tour station 28
+PASS Tour station 29
+PASS Tour station 30
+PASS Tour station 31
+PASS Tour station 32
+PASS Tour station 33
+PASS Tour station 34
+PASS Walk UP original stairs: 01 · CASA SOL (-5.15, 3.03, -7.10)
+PASS Walk DOWN original stairs: 01 · CASA SOL (-5.15, 0.16, -16.60)
+PASS Walk UP original stairs: 02 · CASA BRISA (-5.15, 3.03, -7.10)
+PASS Walk DOWN original stairs: 02 · CASA BRISA (-5.15, 0.16, -16.60)
+PASS Lit room at night looks like daytime (day 0.64, night lit 0.63, night off 0.14)
+Failures: 0
