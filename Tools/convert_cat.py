@@ -1,6 +1,6 @@
 """Pose the "minecraft tuxedo cat" (JohnElkes, Sketchfab, CC BY 4.0) lying down and export it for Unity.
 
-Unzip Contexto/assests/minecraft-tuxedo-cat.zip into Downloads/Pets/cat, then run with Blender 4.x from the project root:
+Unzip Contexto/assets/minecraft-tuxedo-cat.zip into Downloads/Pets/cat, then run with Blender 4.x from the project root:
   blender -b --python Tools/convert_cat.py
 
 The Blockbench parts are regrouped into Body / Head / Tail objects (pivots at the neck and the tail base), the legs are

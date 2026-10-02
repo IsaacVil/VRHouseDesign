@@ -16,25 +16,25 @@ namespace CasaPatio {
   public int parameter;
   public bool active;
   Quaternion closedRotation,tailBase,headBase; Vector3 closedScale; float amount; bool held;
-  Vector3 grabDirection; float grabStart; float heldAngle;
-  public string Hint => title + "  ·  " + (kind==InteractionKind.Door ? "Gatillo: abrir / Grip: jalar" : kind==InteractionKind.Light ? (parameter==0?"Gatillo: encender / apagar":"Gatillo: regular intensidad") : "Gatillo: interactuar");
+  Vector3 grabHand;Vector3 grabDirection; float grabStart; float heldAngle;
+  public string Hint => title + "  ·  " + (kind==InteractionKind.Door ? "Gatillo: abrir / Grip: jalar" : kind==InteractionKind.Blind ? "Gatillo: alternar / Grip: jalar" : kind==InteractionKind.Light ? (parameter==0?"Gatillo: encender / apagar":"Gatillo: regular intensidad") : "Gatillo: interactuar");
   void Awake() { if(movingPart){closedRotation=movingPart.localRotation;closedScale=movingPart.localScale;tailBase=movingPart.rotation;} if(head)headBase=head.rotation; }
   void Start(){
 #if UNITY_ANDROID && !UNITY_EDITOR
-   if(video){video.source=VideoSource.Url;video.url=Application.streamingAssetsPath+"/EntrePatios.mp4";}
+   if(video){video.source=VideoSource.Url;video.url=Application.streamingAssetsPath+"/tvVideo.mp4";}
 #endif
   }
   public void Use(){
    var env=HouseEnvironment.Instance;
    // Hidden button: plays its song once, pausing the background music; pressing again stops it.
-   if(kind==InteractionKind.Secret){active=!sound.isPlaying;if(active){sound.Play();env.HoldMusic(true);env.Notify(description);}else{sound.Stop();env.HoldMusic(false);}return;}
+   if(kind==InteractionKind.Secret){bool stop=FindObjectsByType<HouseInteraction>().Any(a=>a.kind==InteractionKind.Secret&&a.sound&&a.sound.isPlaying);foreach(var other in FindObjectsByType<HouseInteraction>().Where(a=>a.kind==InteractionKind.Secret)){if(other.sound)other.sound.Stop();other.active=false;}active=!stop;if(active){sound.Play();env.SetAura(true);env.Notify(description);}else{sound.Stop();env.SetAura(false);}return;}
    if(sound) sound.Play();
    switch(kind){
     case InteractionKind.Day: env.SetDay(parameter); break;
     case InteractionKind.Rain: env.ToggleRain();break;
     case InteractionKind.Music: env.ToggleMusic();break;
     case InteractionKind.Tour: env.NextTour();break;
-    case InteractionKind.Home: env.player.Teleport(env.home,env.homeYaw);break;
+    case InteractionKind.Home: env.Notify("Camina físicamente para explorar");break;
     case InteractionKind.Menu: env.ToggleMenu();break;
     case InteractionKind.Drone: env.ToggleDrone();break;
     case InteractionKind.Light:
@@ -50,11 +50,11 @@ namespace CasaPatio {
    }
   }
   void StopPet(){active=false;}
-  public void BeginGrab(Vector3 hand){if(kind!=InteractionKind.Door||!movingPart)return;held=true;grabDirection=hand-movingPart.position;grabDirection.y=0;grabStart=amount;heldAngle=amount;}
-  public void Drag(Vector3 hand){if(!held)return;var d=hand-movingPart.position;d.y=0;if(d.sqrMagnitude>.015f) heldAngle=Mathf.Clamp01(grabStart+Vector3.SignedAngle(grabDirection,d,Vector3.up)/openEuler.y);}
+  public void BeginGrab(Vector3 hand){if((kind!=InteractionKind.Door&&kind!=InteractionKind.Blind)||!movingPart)return;held=true;grabHand=hand;grabDirection=hand-movingPart.position;grabDirection.y=0;grabStart=amount;heldAngle=amount;}
+  public void Drag(Vector3 hand){if(!held)return;if(kind==InteractionKind.Blind){heldAngle=Mathf.Clamp01(grabStart-(hand.y-grabHand.y)/.35f);return;}var d=hand-movingPart.position;d.y=0;if(d.sqrMagnitude>.015f) heldAngle=Mathf.Clamp01(grabStart+Vector3.SignedAngle(grabDirection,d,Vector3.up)/openEuler.y);}
   public void EndGrab(){if(!held)return;held=false;active=amount>.35f;}
   void Update(){
-   if(kind==InteractionKind.Secret){if(active&&!sound.isPlaying){active=false;HouseEnvironment.Instance.HoldMusic(false);}return;}
+   if(kind==InteractionKind.Secret){if(active&&!sound.isPlaying){active=false;HouseEnvironment.Instance.SetAura(false);}return;}
    amount=Mathf.MoveTowards(amount,held?heldAngle:(active?1:0),Time.deltaTime*2.4f);
    if(kind==InteractionKind.Pet){
     // Tail wags around the vertical; petting speeds it up and the head nods.

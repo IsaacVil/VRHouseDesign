@@ -1,9 +1,9 @@
 """Download the modern furniture catalog (Tools/modern_furniture.json) into Downloads/ModernFurniture.
 
-Sources are free: Amazon Berkeley Objects (CC BY-NC 4.0) and Poly Haven (CC0).
+Sources are free: Amazon Berkeley Objects (CC BY-NC 4.0), Poly Haven (CC0) and Quaternius via Poly Pizza (CC0).
 Run from the project root: python3 Tools/fetch_furniture.py
 """
-import json, urllib.request
+import json, re, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,11 @@ def fetch(url, path):
 
 
 for item in json.loads((ROOT / 'Tools/modern_furniture.json').read_text())['items']:
-    if item['source'] == 'abo':
+    if item['source'] == 'polypizza':
+        # Poly Pizza (Quaternius, CC0): the model page links its .glb on static.poly.pizza.
+        page = open_url('https://poly.pizza/m/' + item['id']).read().decode('utf8', 'ignore')
+        fetch(re.search(r'https://static\.poly\.pizza/[0-9a-f-]+\.glb', page).group(0), OUT / (item['name'] + '.glb'))
+    elif item['source'] == 'abo':
         # ABO files live under a folder named after the last character of the id.
         fetch(ABO + item['id'][-1] + '/' + item['id'] + '.glb', OUT / (item['name'] + '.glb'))
     else:

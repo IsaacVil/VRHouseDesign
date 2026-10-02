@@ -259,6 +259,35 @@
    "name": "bollard"
   },
   {
+   "source": "sketchfab",
+   "id": "cb228dcc137042cc9a3dc588758cc6e9",
+   "label": "Minecraft - Steve, Vincent Yanez (CC BY 4.0)",
+   "size": [
+    0.925,
+    1.85,
+    0.463
+   ],
+   "triangles": 144,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Pets/char_steve.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.0,
+     "smoothness": 0.08,
+     "transparent": false,
+     "emissive": false,
+     "pixel": true
+    }
+   ],
+   "name": "char_steve"
+  },
+  {
    "source": "own",
    "id": "cloud_a",
    "label": "Modelado propio (Tools/model_fixtures.py)",
@@ -1520,6 +1549,368 @@
     }
    ],
    "name": "tv_console"
+  },
+  {
+   "source": "polypizza",
+   "id": "ooG6CkLyE8",
+   "label": "Quaternius \u00b7 Bush",
+   "size": [
+    2.069,
+    1.188,
+    2.065
+   ],
+   "triangles": 360,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_bush_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_bush"
+  },
+  {
+   "source": "polypizza",
+   "id": "TSbIxkDtxF",
+   "label": "Quaternius \u00b7 Bush with Berries",
+   "size": [
+    1.339,
+    1.13,
+    1.334
+   ],
+   "triangles": 795,
+   "materials": [
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.069953553378582,
+      0.12185650318861008,
+      0.04788811132311821,
+      1.0
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.585,
+     "transparent": false
+    },
+    {
+     "albedo": null,
+     "normal": null,
+     "color": [
+      0.37375885248184204,
+      0.02162562869489193,
+      0.030570516362786293,
+      1.0
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.585,
+     "transparent": false
+    }
+   ],
+   "name": "veg_bush_berries"
+  },
+  {
+   "source": "polypizza",
+   "id": "U1ymDy8tbY",
+   "label": "Quaternius \u00b7 Bush with Flowers",
+   "size": [
+    1.915,
+    1.582,
+    1.965
+   ],
+   "triangles": 1368,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_bush_flowers_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_bush_flowers_1_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_bush_flowers"
+  },
+  {
+   "source": "polypizza",
+   "id": "jqcanvH7D6",
+   "label": "Quaternius \u00b7 Fern",
+   "size": [
+    9.046,
+    2.689,
+    8.487
+   ],
+   "triangles": 288,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_fern_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_fern"
+  },
+  {
+   "source": "polypizza",
+   "id": "hfPzQAedOe",
+   "label": "Quaternius \u00b7 Flower Group",
+   "size": [
+    1.488,
+    2.055,
+    1.591
+   ],
+   "triangles": 755,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_group_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_group_1_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_flower_group"
+  },
+  {
+   "source": "polypizza",
+   "id": "rHBoS64rRL",
+   "label": "Quaternius \u00b7 Flower Single (pink)",
+   "size": [
+    0.907,
+    2.068,
+    0.878
+   ],
+   "triangles": 285,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_pink_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_pink_1_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_flower_pink"
+  },
+  {
+   "source": "polypizza",
+   "id": "GvfHo0roi3",
+   "label": "Quaternius \u00b7 Flower Single (yellow)",
+   "size": [
+    1.072,
+    2.419,
+    0.773
+   ],
+   "triangles": 642,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_yellow_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    },
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_flower_yellow_1_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_flower_yellow"
+  },
+  {
+   "source": "polypizza",
+   "id": "vUJjrRsFp4",
+   "label": "Quaternius \u00b7 Grass",
+   "size": [
+    0.639,
+    1.334,
+    0.737
+   ],
+   "triangles": 155,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_grass_0_albedo.jpg",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": false
+    }
+   ],
+   "name": "veg_grass"
+  },
+  {
+   "source": "polypizza",
+   "id": "df8uCl1YpK",
+   "label": "Quaternius \u00b7 Hedge",
+   "size": [
+    1.804,
+    1.63,
+    1.188
+   ],
+   "triangles": 956,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_hedge_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_hedge"
+  },
+  {
+   "source": "polypizza",
+   "id": "JSIYtscPmP",
+   "label": "Quaternius \u00b7 Tall Grass",
+   "size": [
+    0.895,
+    1.873,
+    0.993
+   ],
+   "triangles": 326,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_tall_grass_0_albedo.jpg",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1.0
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": false
+    }
+   ],
+   "name": "veg_tall_grass"
+  },
+  {
+   "source": "polypizza",
+   "id": "xH5gNlQxAZ",
+   "label": "Quaternius \u00b7 Plant (violets)",
+   "size": [
+    1.048,
+    0.25,
+    0.962
+   ],
+   "triangles": 48,
+   "materials": [
+    {
+     "albedo": "Assets/CasaPatio/Art/Modern/Textures/veg_violets_0_albedo.png",
+     "normal": null,
+     "color": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallic": 0.4,
+     "smoothness": 0.05,
+     "transparent": true
+    }
+   ],
+   "name": "veg_violets"
   },
   {
    "source": "own",

@@ -15,18 +15,18 @@ La escena original `Assets/Scenes/SampleScene.unity` se conserva. La escena Entr
 
 ## Controles
 
-| Acción | Quest | PC / editor |
+| Acción | Quest | PC / editor (prueba) |
 |---|---|---|
-| Caminar | Stick izquierdo | WASD |
-| Mirar | Movimiento del visor | Clic derecho captura ratón; Escape lo libera |
-| Giro cómodo | Stick derecho a izquierda/derecha; saltos de 30° | Ratón |
-| Teletransporte | Mantener stick derecho hacia arriba, apuntar al suelo y soltar | Mantener T, apuntar y soltar |
+| Caminar | Movimiento físico del usuario; sticks desactivados | WASD |
+| Mirar | Movimiento físico del visor | Clic derecho captura ratón; Escape lo libera |
 | Usar objeto o botón | Gatillo derecho | E o clic izquierdo |
-| Jalar puerta | Mantener grip derecho y mover la mano alrededor de la bisagra | G y movimiento del jugador |
-| Abrir/cerrar puerta sin jalar | Gatillo derecho | E |
-| Menú flotante | Botón B | Tab |
+| Jalar puerta o persiana | Grip derecho y mover la mano | G y mover la vista/jugador |
+| Abrir/cerrar menú de clima | **A** | Tab |
+| Salir de la vista dron | **B** | Escape |
 
-El puntero cambia de color al detectar un objeto interactivo y presenta su nombre. El teletransporte acepta únicamente superficies transitables, con pendiente adecuada y espacio para el cuerpo. El menú se puede cerrar para explorar y volver a abrir frente a la vista.
+No hay teletransporte, giro por stick ni desplazamiento por stick en Quest. Se eliminó el botón que saltaba entre estaciones. WASD se conserva únicamente para probar el proyecto sin visor en el escritorio. El recorrido automático del dron es un modo de presentación independiente; B devuelve al punto desde el que se activó.
+
+Al acercarse a un objeto visible aparecen etiquetas pequeñas: **Acariciar**, **Jalar persiana**, **Abrir / Jalar**, **Cambiar intensidad**, **Reproducir TV**, etc. Las etiquetas se ocultan detrás de paredes y no se dibujan en los espejos. En Quest el rayo de selección aparece solo al apuntar a un objeto interactivo; el escritorio no dibuja un rayo desde el interior de la cámara.
 
 ## Espacios y mobiliario
 
@@ -45,15 +45,17 @@ Los muebles son modelos reales de catálogo a tamaño real (camas de 2,11 m, mes
 
 ## Interacciones
 
-- Menú inmersivo: amanecer, día y anochecer; lluvia y música independientes; visita por estaciones.
+- Menú inmersivo con A: amanecer, día, anochecer y noche; lluvia, música y vista dron. El reloj continúa avanzando.
 - Puertas de entrada, dormitorios, baño, lavandería y refrigeradora con pivote animado. Grip permite jalarlas; gatillo alterna apertura.
-- Persianas plegables: control dorado junto al marco.
+- Persianas plegables: gatillo alterna; grip permite tirar del control. Los controles están dentro del vano, también en la lavandería superior.
 - Interruptores: intensidad 100, 75, 50, 25 y 0 %.
-- Televisores: reproducir o pausar un video original incluido, sin conexión a Internet.
+- Televisores: reproducir o pausar `Contexto/Musica/tvVideo.mp4`, con audio espacial. Quest utiliza una copia idéntica del MP4 y Linux una conversión WebM del mismo video. Un solo decodificador alimenta las pantallas.
 - Licuadora y lavadora: animación de funcionamiento.
-- Milo y Luna: respuesta de cola y sonido al acariciar.
+- Mochi, Rukia, Max y Canela: caricias y animación; volumen de los sonidos al 30 %.
 - Fuente con sonido grabado y audible solo cerca de la plaza; música por ambiente; lluvia exterior que inicia apagada, entra y sale con fundido y suena amortiguada bajo techo.
-- Espejos y monitor exterior con cámaras a textura de resolución reducida.
+- Espejos con cámaras a textura de resolución reducida, excluyendo punteros, menús y etiquetas.
+- Botones **aura farming** en los autos: música, cielo morado y una ráfaga de confeti. Pulsar cualquiera otra vez detiene el modo y restaura el ambiente.
+- Cielo atmosférico con gradientes, nubes suaves animadas, sol, luna y estrellas. Iluminación adicional por píxel en Forward+, vidrio sin sombras opacas y sombras suaves cercanas. El estado e intensidad de cada circuito persisten al salir de la habitación; la luz interior sigue visible desde fuera. Flores separadas, plantadas y escaladas por su altura.
 
 ## Compilar de nuevo
 
@@ -99,6 +101,7 @@ Los resultados quedan en `Assets/CasaPatio/Art/Modern` y `Assets/CasaPatio/Audio
 - `Documentation/RuntimeQA/smoke-test.txt`: prueba automatizada del ejecutable de PC, incluidas subida y bajada de ambas escaleras con el controlador físico del jugador.
 - `Documentation/human-scale.txt`: alturas y largos de muebles, hojas de puerta y medidas del baño.
 - `Documentation/Previews`: capturas de Unity de cada ambiente y plantas cenitales (`15-planta-baja`, `16-planta-alta`).
+- `Documentation/interaction-audit.txt`: controles, ayudas, cámaras, iluminación, video, volumen y flores.
 - `Documentation/android-build.txt`: resultado del build Android.
 
 La validación de confort, seguimiento, controles físicos, reflejos estereoscópicos y rendimiento sostenido debe completarse en un Quest real. El objetivo de 72 Hz es una configuración, no una medición en hardware.

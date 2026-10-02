@@ -8,11 +8,10 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Sky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: 3479b51871f60e8a0b72d127aeec0f7c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _SUNDISK_HIGH_QUALITY
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -26,13 +25,16 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _AtmosphereThickness: 0.95
-    - _Exposure: 0.16
-    - _SunDisk: 2
-    - _SunSize: 0.04
-    - _SunSizeConvergence: 6
+    - _Glow: 0.08000658
+    - _Night: 0
     m_Colors:
-    - _GroundColor: {r: 0.08399999, g: 0.105, b: 0.189, a: 1.05}
-    - _SkyTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _BeltColor: {r: 0.70000243, g: 0.7999996, b: 0.91999835, a: 1}
+    - _GlowColor: {r: 0.950001, g: 0.9499965, b: 0.89999217, a: 1}
+    - _GroundColor: {r: 0.56050414, g: 0.7340009, b: 0.9274982, a: 1}
+    - _HorizonColor: {r: 0.6400045, g: 0.80000085, b: 0.94999796, a: 1}
+    - _MoonDirection: {r: 0.45399058, g: 0.87747014, b: -0.15472162, a: 0}
+    - _SunColor: {r: 1, g: 0.96, b: 0.88, a: 1}
+    - _SunDirection: {r: -0.06268065, g: 0.9828713, b: -0.1733066, a: 0}
+    - _TopColor: {r: 0.11000185, g: 0.36000124, b: 0.7999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,6 +1,6 @@
 Shader "CasaPatio/WorldText" {
- Properties { _MainTex("Font Atlas",2D)="white"{} _Color("Color",Color)=(1,1,1,1) }
- SubShader { Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent"} Pass { Tags {"LightMode"="SRPDefaultUnlit"} Blend SrcAlpha OneMinusSrcAlpha ZWrite Off ZTest LEqual Cull Back
+ Properties { _MainTex("Font Atlas",2D)="white"{} _Color("Color",Color)=(1,1,1,1) [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest("Depth test",Float)=4 }
+ SubShader { Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent"} Pass { Tags {"LightMode"="SRPDefaultUnlit"} Blend SrcAlpha OneMinusSrcAlpha ZWrite Off ZTest [_ZTest] Cull Back
  HLSLPROGRAM
  #pragma vertex vert
  #pragma fragment frag

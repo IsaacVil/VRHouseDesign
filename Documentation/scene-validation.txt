@@ -1,15 +1,15 @@
 ENTRE PATIOS - Validación de escena
-2026-10-01 19:40:53Z
+2026-10-02 15:18:45Z
 Door: 28
 Blind: 18
-Light: 48
+Light: 56
 Television: 12
 Appliance: 12
 Pet: 4
 Day: 4
 Rain: 1
 Music: 1
-Tour: 1
+Tour: 0
 Home: 0
 Menu: 1
 Drone: 1

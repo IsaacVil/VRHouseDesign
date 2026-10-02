@@ -60,7 +60,7 @@ def channel_mean(image, channel):
 def convert(item):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     name = item['name']
-    source = SRC / (name + '.glb') if item['source'] == 'abo' else SRC / name / (item['id'] + '.gltf')
+    source = SRC / (name + '.glb') if item['source'] in ('abo', 'polypizza') else SRC / name / (item['id'] + '.gltf')
     bpy.ops.import_scene.gltf(filepath=str(source))
     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
     bpy.ops.object.select_all(action='DESELECT')

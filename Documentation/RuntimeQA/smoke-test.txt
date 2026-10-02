@@ -1,33 +1,33 @@
 PASS Environment loaded
 PASS Interactables loaded
-PASS Door opens: Refrigeradora · abrir
-PASS Door opens: Puerta de entrada
-PASS Door opens: Salida a terraza
-PASS Door opens: Puerta de entrada
-PASS Door opens: Dormitorio principal
-PASS Door opens: Dormitorio principal
-PASS Door opens: Dormitorio principal
-PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Baño
 PASS Door opens: Dormitorio secundario
 PASS Door opens: Baño
 PASS Door opens: Dormitorio secundario
 PASS Door opens: Dormitorio principal
-PASS Door opens: Lavandería
-PASS Door opens: Baño
-PASS Door opens: Dormitorio secundario
 PASS Door opens: Dormitorio secundario
 PASS Door opens: Refrigeradora · abrir
 PASS Door opens: Salida a terraza
+PASS Door opens: Lavandería
+PASS Door opens: Baño
 PASS Door opens: Puerta de entrada
-PASS Door opens: Puerta de entrada
+PASS Door opens: Lavandería
 PASS Door opens: Salida a terraza
+PASS Door opens: Dormitorio principal
+PASS Door opens: Salida a terraza
+PASS Door opens: Dormitorio principal
+PASS Door opens: Puerta de entrada
+PASS Door opens: Dormitorio principal
+PASS Door opens: Lavandería
+PASS Door opens: Dormitorio secundario
+PASS Door opens: Puerta de entrada
+PASS Door opens: Puerta de entrada
+PASS Door opens: Lavandería
+PASS Door opens: Baño
 PASS Door opens: Salida a terraza
 PASS Door opens: Refrigeradora · abrir
-PASS Door opens: Baño
-PASS Door opens: Lavandería
-PASS Door opens: Lavandería
-PASS Door opens: Baño
-PASS Door opens: Lavandería
+PASS Door opens: Refrigeradora · abrir
+PASS Door opens: Refrigeradora · abrir
 PASS Blind slats are not static-batched
 PASS Blind changes
 PASS Blind slats are not static-batched
@@ -64,33 +64,38 @@ PASS Blind slats are not static-batched
 PASS Blind changes
 PASS Blind slats are not static-batched
 PASS Blind changes
-PASS Switch turns light off and on: Luz · Baño y pasillo
-PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Baño
+PASS Switch turns light off and on: Luz · Pasillo
+PASS Switch turns light off and on: Luz · Baño
 PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Baño
+PASS Switch turns light off and on: Luz · Lavandería
 PASS Switch turns light off and on: Luz · Dormitorio principal
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Cocina
+PASS Switch turns light off and on: Luz · Dormitorio
+PASS Switch turns light off and on: Luz · Pasillo
+PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Baño
+PASS Switch turns light off and on: Luz · Sala y comedor
+PASS Switch turns light off and on: Luz · Dormitorio
 PASS Switch turns light off and on: Luz · Dormitorio principal
 PASS Switch turns light off and on: Luz · Dormitorio
 PASS Switch turns light off and on: Luz · Dormitorio principal
-PASS Switch turns light off and on: Luz · Lavandería
-PASS Switch turns light off and on: Luz · Sala y comedor
 PASS Switch turns light off and on: Luz · Cocina
-PASS Switch turns light off and on: Luz · Baño y pasillo
-PASS Switch turns light off and on: Luz · Cocina
-PASS Switch turns light off and on: Luz · Lavandería
 PASS Switch turns light off and on: Luz · Sala y comedor
-PASS Switch turns light off and on: Luz · Lavandería
+PASS Switch turns light off and on: Luz · Pasillo
+PASS Switch turns light off and on: Luz · Pasillo
 PASS Switch turns light off and on: Luz · Dormitorio principal
-PASS Switch turns light off and on: Luz · Baño y pasillo
-PASS Switch turns light off and on: Luz · Dormitorio
-PASS Switch turns light off and on: Luz · Dormitorio
 PASS Switch turns light off and on: Luz · Sala y comedor
-PASS Switch turns light off and on: Luz · Dormitorio
-PASS Switch turns light off and on: Luz · Lavandería
-PASS Switch turns light off and on: Luz · Baño y pasillo
-PASS Switch turns light off and on: Luz · Cocina
 PASS Dimmer lowers intensity
-PASS Clouds drift with the wind (10.2 m in 2 s)
-PASS Time of day advances on its own (10.022 -> 10.099)
+PASS Minecraft clouds drift with the wind (6.4 m in 2 s)
+PASS Procedural atmospheric sky loaded
+PASS Time of day advances on its own (10.024 -> 10.101)
 PASS Rain is silent before it is turned on
 PASS Rain particles and audio start
 PASS Rain audio and particles stop
@@ -99,54 +104,162 @@ PASS Day preset music 1
 PASS Day preset music 2
 PASS Day preset music 3
 PASS Music mute
-PASS TV video playback
+PASS User TV video playback
 PASS TV pause
-PASS Pet can be pointed at and responds: Acariciar a Mochi
 PASS Pet can be pointed at and responds: Acariciar a Canela
-PASS Pet can be pointed at and responds: Acariciar a Rukia
+PASS Pet can be pointed at and responds: Acariciar a Mochi
 PASS Pet can be pointed at and responds: Acariciar a Max
+PASS Pet can be pointed at and responds: Acariciar a Rukia
 PASS Drone view flies over the houses (head at 15.2 m)
 PASS Drone view returns to the ground
-PASS Hidden button plays its song and pauses the music
-PASS Hidden button stops the song and the music resumes
-PASS Tour station 0
-PASS Tour station 1
-PASS Tour station 2
-PASS Tour station 3
-PASS Tour station 4
-PASS Tour station 5
-PASS Tour station 6
-PASS Tour station 7
-PASS Tour station 8
-PASS Tour station 9
-PASS Tour station 10
-PASS Tour station 11
-PASS Tour station 12
-PASS Tour station 13
-PASS Tour station 14
-PASS Tour station 15
-PASS Tour station 16
-PASS Tour station 17
-PASS Tour station 18
-PASS Tour station 19
-PASS Tour station 20
-PASS Tour station 21
-PASS Tour station 22
-PASS Tour station 23
-PASS Tour station 24
-PASS Tour station 25
-PASS Tour station 26
-PASS Tour station 27
-PASS Tour station 28
-PASS Tour station 29
-PASS Tour station 30
-PASS Tour station 31
-PASS Tour station 32
-PASS Tour station 33
-PASS Tour station 34
+PASS No desktop/drone pointer polygon
+PASS Mirror camera excludes pointer, HUD and interaction labels
+PASS Mirror camera excludes pointer, HUD and interaction labels
+PASS Mirror camera excludes pointer, HUD and interaction labels
+PASS Mirror camera excludes pointer, HUD and interaction labels
+PASS A opens climate menu
+PASS Holding A does not toggle repeatedly
+PASS A closes menu
+PASS Aura farming starts and pauses background music
+PASS Aura confetti burst
+PASS Steve appears in front of the visitor
+PASS Aura sky turns purple
+PASS Second press stops aura, clears confetti and restores music/sky
+PASS Steve leaves when aura farming ends
+PASS Station guide never teleports the visitor
+PASS Blind pull is reachable: (2.47, 1.28, -15.57)
+PASS Grip physically pulls the blind: (2.47, 1.28, -15.57)
+PASS Blind pull is reachable: (1.74, 1.28, 27.41)
+PASS Grip physically pulls the blind: (1.74, 1.28, 27.41)
+PASS Blind pull is reachable: (5.79, 4.28, 12.59)
+PASS Grip physically pulls the blind: (5.79, 4.28, 12.59)
+PASS Blind pull is reachable: (-2.47, 1.28, 15.57)
+PASS Grip physically pulls the blind: (-2.47, 1.28, 15.57)
+PASS Blind pull is reachable: (-2.47, 4.28, 15.57)
+PASS Grip physically pulls the blind: (-2.47, 4.28, 15.57)
+PASS Blind pull is reachable: (5.47, 4.36, 15.57)
+PASS Grip physically pulls the blind: (5.47, 4.36, 15.57)
+PASS Blind pull is reachable: (-5.47, 1.36, -15.57)
+PASS Grip physically pulls the blind: (-5.47, 1.36, -15.57)
+PASS Blind pull is reachable: (-4.16, 1.28, 27.41)
+PASS Grip physically pulls the blind: (-4.16, 1.28, 27.41)
+PASS Blind pull is reachable: (-5.79, 4.28, -12.59)
+PASS Grip physically pulls the blind: (-5.79, 4.28, -12.59)
+PASS Blind pull is reachable: (-1.74, 4.28, -27.41)
+PASS Grip physically pulls the blind: (-1.74, 4.28, -27.41)
+PASS Blind pull is reachable: (4.16, 1.28, -27.41)
+PASS Grip physically pulls the blind: (4.16, 1.28, -27.41)
+PASS Blind pull is reachable: (2.47, 4.28, -15.57)
+PASS Grip physically pulls the blind: (2.47, 4.28, -15.57)
+PASS Blind pull is reachable: (1.74, 4.28, 27.41)
+PASS Grip physically pulls the blind: (1.74, 4.28, 27.41)
+PASS Blind pull is reachable: (4.16, 4.28, -27.41)
+PASS Grip physically pulls the blind: (4.16, 4.28, -27.41)
+PASS Blind pull is reachable: (-1.74, 1.28, -27.41)
+PASS Grip physically pulls the blind: (-1.74, 1.28, -27.41)
+PASS Blind pull is reachable: (-5.47, 4.36, -15.57)
+PASS Grip physically pulls the blind: (-5.47, 4.36, -15.57)
+PASS Blind pull is reachable: (5.47, 1.36, 15.57)
+PASS Grip physically pulls the blind: (5.47, 1.36, 15.57)
+PASS Blind pull is reachable: (-4.16, 4.28, 27.41)
+PASS Grip physically pulls the blind: (-4.16, 4.28, 27.41)
+PASS Animal volume 50%: Acariciar a Canela
+PASS Animal volume 50%: Acariciar a Mochi
+PASS Animal volume 50%: Acariciar a Max
+PASS Animal volume 50%: Acariciar a Rukia
+PASS Nearby visible switches display a label
+PASS Nearby pet displays interaction label
 PASS Walk UP original stairs: 01 · CASA SOL (-5.15, 3.03, -7.10)
 PASS Walk DOWN original stairs: 01 · CASA SOL (-5.15, 0.16, -16.60)
-PASS Walk UP original stairs: 02 · CASA BRISA (-5.15, 3.03, -7.10)
-PASS Walk DOWN original stairs: 02 · CASA BRISA (-5.15, 0.16, -16.60)
-PASS Lit room at night looks like daytime (day 0.64, night lit 0.63, night off 0.14)
+PASS Walk UP original stairs: 02 · CASA BRISA (-5.15, 3.03, -7.09)
+PASS Walk DOWN original stairs: 02 · CASA BRISA (-5.15, 0.15, -16.60)
+PASS Switch darkens its own area: 01 PB Luz · Baño (0.64 -> 0.16)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Baño (0.48)
+PASS Works on its own, whatever the others do: 01 PB Luz · Baño (alone 0.64 vs everything off 0.16)
+PASS Switch darkens its own area: 02 PB Luz · Pasillo (0.58 -> 0.38)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Pasillo (0.50)
+PASS Works on its own, whatever the others do: 02 PB Luz · Pasillo (alone 0.47 vs everything off 0.17)
+PASS Switch darkens its own area: 02 P1 Luz · Baño (0.58 -> 0.10)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Baño (0.43)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Baño (alone 0.58 vs everything off 0.10)
+PASS Switch darkens its own area: 01 PB Luz · Sala y comedor (0.52 -> 0.31)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Sala y comedor (0.43)
+PASS Works on its own, whatever the others do: 01 PB Luz · Sala y comedor (alone 0.45 vs everything off 0.17)
+PASS Switch darkens its own area: 02 P1 Luz · Lavandería (0.63 -> 0.11)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Lavandería (0.47)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Lavandería (alone 0.63 vs everything off 0.11)
+PASS Switch darkens its own area: 01 PB Luz · Cocina (0.67 -> 0.32)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Cocina (0.54)
+PASS Works on its own, whatever the others do: 01 PB Luz · Cocina (alone 0.62 vs everything off 0.17)
+PASS Switch darkens its own area: 01 P1 Luz · Lavandería (0.63 -> 0.10)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Lavandería (0.47)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Lavandería (alone 0.63 vs everything off 0.10)
+PASS Switch darkens its own area: 02 PB Luz · Baño (0.65 -> 0.17)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Baño (0.49)
+PASS Works on its own, whatever the others do: 02 PB Luz · Baño (alone 0.65 vs everything off 0.17)
+PASS Switch darkens its own area: 02 PB Luz · Lavandería (0.47 -> 0.23)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Lavandería (0.38)
+PASS Works on its own, whatever the others do: 02 PB Luz · Lavandería (alone 0.47 vs everything off 0.23)
+PASS Switch darkens its own area: 02 PB Luz · Dormitorio principal (0.49 -> 0.15)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Dormitorio principal (0.37)
+PASS Works on its own, whatever the others do: 02 PB Luz · Dormitorio principal (alone 0.49 vs everything off 0.14)
+PASS Switch darkens its own area: 01 PB Luz · Dormitorio (0.62 -> 0.17)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Dormitorio (0.47)
+PASS Works on its own, whatever the others do: 01 PB Luz · Dormitorio (alone 0.62 vs everything off 0.17)
+PASS Switch darkens its own area: 02 P1 Luz · Cocina (0.70 -> 0.34)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Cocina (0.56)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Cocina (alone 0.64 vs everything off 0.17)
+PASS Switch darkens its own area: 02 PB Luz · Cocina (0.69 -> 0.33)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Cocina (0.56)
+PASS Works on its own, whatever the others do: 02 PB Luz · Cocina (alone 0.65 vs everything off 0.17)
+PASS Switch darkens its own area: 01 P1 Luz · Dormitorio (0.55 -> 0.09)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Dormitorio (0.41)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Dormitorio (alone 0.55 vs everything off 0.09)
+PASS Switch darkens its own area: 01 PB Luz · Pasillo (0.58 -> 0.38)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Pasillo (0.49)
+PASS Works on its own, whatever the others do: 01 PB Luz · Pasillo (alone 0.46 vs everything off 0.16)
+PASS Switch darkens its own area: 01 PB Luz · Lavandería (0.47 -> 0.24)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Lavandería (0.39)
+PASS Works on its own, whatever the others do: 01 PB Luz · Lavandería (alone 0.48 vs everything off 0.24)
+PASS Switch darkens its own area: 01 P1 Luz · Baño (0.58 -> 0.10)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Baño (0.43)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Baño (alone 0.58 vs everything off 0.10)
+PASS Switch darkens its own area: 02 P1 Luz · Sala y comedor (0.51 -> 0.31)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Sala y comedor (0.43)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Sala y comedor (alone 0.45 vs everything off 0.18)
+PASS Switch darkens its own area: 02 P1 Luz · Dormitorio (0.55 -> 0.10)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Dormitorio (0.41)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Dormitorio (alone 0.55 vs everything off 0.10)
+PASS Switch darkens its own area: 01 P1 Luz · Dormitorio principal (0.44 -> 0.10)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Dormitorio principal (0.33)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Dormitorio principal (alone 0.44 vs everything off 0.10)
+PASS Switch darkens its own area: 02 PB Luz · Dormitorio (0.63 -> 0.18)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Dormitorio (0.48)
+PASS Works on its own, whatever the others do: 02 PB Luz · Dormitorio (alone 0.63 vs everything off 0.18)
+PASS Switch darkens its own area: 02 P1 Luz · Dormitorio principal (0.44 -> 0.10)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Dormitorio principal (0.33)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Dormitorio principal (alone 0.44 vs everything off 0.10)
+PASS Switch darkens its own area: 01 P1 Luz · Cocina (0.68 -> 0.35)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Cocina (0.55)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Cocina (alone 0.63 vs everything off 0.20)
+PASS Switch darkens its own area: 01 P1 Luz · Sala y comedor (0.53 -> 0.33)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Sala y comedor (0.44)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Sala y comedor (alone 0.46 vs everything off 0.20)
+PASS Switch darkens its own area: 01 P1 Luz · Pasillo (0.57 -> 0.37)
+PASS Dimmer at 50 % sits in between: 01 P1 Luz · Pasillo (0.49)
+PASS Works on its own, whatever the others do: 01 P1 Luz · Pasillo (alone 0.46 vs everything off 0.16)
+PASS Switch darkens its own area: 02 P1 Luz · Pasillo (0.58 -> 0.38)
+PASS Dimmer at 50 % sits in between: 02 P1 Luz · Pasillo (0.49)
+PASS Works on its own, whatever the others do: 02 P1 Luz · Pasillo (alone 0.47 vs everything off 0.17)
+PASS Switch darkens its own area: 01 PB Luz · Dormitorio principal (0.49 -> 0.16)
+PASS Dimmer at 50 % sits in between: 01 PB Luz · Dormitorio principal (0.38)
+PASS Works on its own, whatever the others do: 01 PB Luz · Dormitorio principal (alone 0.49 vs everything off 0.16)
+PASS Switch darkens its own area: 02 PB Luz · Sala y comedor (0.51 -> 0.32)
+PASS Dimmer at 50 % sits in between: 02 PB Luz · Sala y comedor (0.43)
+PASS Works on its own, whatever the others do: 02 PB Luz · Sala y comedor (alone 0.45 vs everything off 0.19)
+PASS Switches and dimmer visibly change a room in daylight (off 0.37, 50 % 0.53, 100 % 0.63)
+PASS Night dimmer darkens the room step by step (100/75/50/25 %: 0.58 / 0.54 / 0.49 / 0.43)
+PASS Lit room at night looks like daytime (day 0.63, night lit 0.58, night off 0.17)
+PASS Room lights remain enabled when visitor exits
+PASS Room ambient remains lit from outside
 Failures: 0

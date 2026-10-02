@@ -1,0 +1,38 @@
+PASS No menu teleports
+PASS Proximity interaction labels installed
+PASS Aura confetti burst configured, off on startup
+PASS Pet volumes 50%
+PASS Unprompted cat meows 20%
+PASS Steve ready for aura farming, hidden on startup
+PASS Minecraft cloud layer
+PASS Aura button names
+PASS User video on all TVs
+PASS Quest TV source matches supplied MP4 byte for byte
+PASS Secondary cameras exclude interaction graphics
+PASS Per-pixel lighting (no vertex-light triangles)
+PASS Atmospheric sky
+PASS Open plan lit as one smooth ambient (3 switches): 01 · CASA SOL Planta baja
+PASS Open plan lit as one smooth ambient (3 switches): 01 · CASA SOL Planta alta
+PASS Open plan lit as one smooth ambient (3 switches): 02 · CASA BRISA Planta baja
+PASS Open plan lit as one smooth ambient (3 switches): 02 · CASA BRISA Planta alta
+PASS Flower planted upright in its bed 1
+PASS Flower planted upright in its bed 2
+PASS Flower planted upright in its bed 3
+PASS Flower planted upright in its bed 4
+PASS Flower planted upright in its bed 5
+PASS Flower planted upright in its bed 6
+PASS Flower planted upright in its bed 7
+PASS Flower planted upright in its bed 8
+PASS Flower planted upright in its bed 9
+PASS Flower planted upright in its bed 10
+PASS Flower planted upright in its bed 11
+PASS Flower planted upright in its bed 12
+PASS Flower planted upright in its bed 13
+PASS Flower planted upright in its bed 14
+PASS Flower planted upright in its bed 15
+PASS Flower planted upright in its bed 16
+PASS Flower planted upright in its bed 17
+PASS Flower planted upright in its bed 18
+PASS Flower planted upright in its bed 19
+PASS Flower planted upright in its bed 20
+PASS Four flower beds, five flowers each

@@ -1,42 +1,389 @@
 {
  "_comment": "Modern furniture catalog. source=abo: Amazon Berkeley Objects 3D model id (CC BY-NC 4.0, credit Amazon.com). source=polyhaven: Poly Haven asset id (CC0). faces = decimation target, tex = max texture size.",
  "items": [
-  {"name": "bed_master",        "source": "abo", "id": "B07B4W5TZF", "faces": 10000, "tex": 1024, "label": "Stone & Beam contemporary bed, walnut + upholstered headboard"},
-  {"name": "bed_guest",         "source": "abo", "id": "B075Z1NM6N", "faces": 9000, "tex": 1024, "label": "Rivet Stark modern bed"},
-  {"name": "sofa_sol",          "source": "abo", "id": "B07B4ML473", "faces": 8000, "tex": 1024, "label": "Rivet Edgewest low sofa, charcoal"},
-  {"name": "sofa_brisa",        "source": "abo", "id": "B07B4G5QD4", "faces": 8000, "tex": 1024, "label": "Rivet Edgewest low sofa, navy"},
-  {"name": "armchair",          "source": "abo", "id": "B07B4N273D", "faces": 6000, "tex": 1024, "label": "Rivet Edgewest low armchair"},
-  {"name": "dining_table",      "source": "abo", "id": "B07QGWMTDY", "faces": 8000,  "tex": 1024, "label": "Rivet Fulton modern dining table"},
-  {"name": "dining_chair",      "source": "abo", "id": "B07B7BGYVB", "faces": 3000,  "tex": 512,  "label": "Rivet Ferry modern dining chair"},
-  {"name": "coffee_table",      "source": "abo", "id": "B075Z85K2F", "faces": 6000,  "tex": 1024, "label": "Stone & Beam coffee table, wood + metal"},
-  {"name": "nightstand_master", "source": "abo", "id": "B075X3WD5T", "faces": 5000,  "tex": 512,  "label": "Rivet mid-century nightstand"},
-  {"name": "nightstand_guest",  "source": "abo", "id": "B07QD6TXWS", "faces": 3000,  "tex": 512,  "label": "Rivet Claremont nightstand"},
-  {"name": "desk_master",       "source": "abo", "id": "B075ZBW1SN", "faces": 6000,  "tex": 1024, "label": "Rivet Ventura mid-century desk"},
-  {"name": "desk_guest",        "source": "abo", "id": "B079HXWXXD", "faces": 6000,  "tex": 512,  "label": "Movian Havel desk"},
-  {"name": "desk_chair_master", "source": "abo", "id": "B076Z2X6M5", "faces": 6000,  "tex": 512,  "label": "Rivet Vibe swivel office chair"},
-  {"name": "desk_chair_guest",  "source": "abo", "id": "B07MKQNY5G", "faces": 5000,  "tex": 512,  "label": "AmazonBasics modern low-back office chair"},
-  {"name": "wardrobe_master",   "source": "abo", "id": "B07JGY5LPJ", "faces": 5000,  "tex": 1024, "label": "Movian Loue sliding-door wardrobe"},
-  {"name": "wardrobe_guest",    "source": "abo", "id": "B07GFS1VB6", "faces": 5000,  "tex": 1024, "label": "Movian Kolva sliding-door wardrobe"},
-  {"name": "tv_console",        "source": "abo", "id": "B07RMZ5TG6", "faces": 6000,  "tex": 1024, "label": "AmazonBasics TV stand 150 cm"},
-  {"name": "bed_bench",         "source": "abo", "id": "B07B4SC9RP", "faces": 4000,  "tex": 512,  "label": "Stone & Beam contemporary bench"},
-  {"name": "garden_bench",      "source": "abo", "id": "B07HSBDCX8", "faces": 4000,  "tex": 1024, "label": "Stone & Beam Rylee wooden bench"},
-  {"name": "floor_lamp",        "source": "abo", "id": "B073755HVS", "faces": 5000,  "tex": 512,  "label": "Stone & Beam arc floor lamp"},
-  {"name": "table_lamp",        "source": "abo", "id": "B07HK3TMH8", "faces": 2500,  "tex": 512,  "label": "Rivet modern table lamp"},
-  {"name": "table_lamp_globe",  "source": "abo", "id": "B075X1T52N", "faces": 2500,  "tex": 512,  "label": "Rivet glass globe table lamp"},
-  {"name": "pendant_globes",    "source": "abo", "id": "B07376VCCS", "faces": 5000,  "tex": 512,  "label": "Rivet Eclipse 5-globe pendant"},
-  {"name": "pendant_kitchen",   "source": "abo", "id": "B0825CLV7M", "faces": 3000,  "tex": 512,  "label": "Rivet Scandinavian pendant"},
-  {"name": "rug_sol",           "source": "abo", "id": "B07B51WSNJ", "faces": 4000,  "tex": 1024, "label": "Rivet geometric rug"},
-  {"name": "rug_brisa",         "source": "abo", "id": "B07B4ZBR55", "faces": 4000,  "tex": 1024, "label": "Rivet contemporary herringbone rug"},
-  {"name": "rug_bedroom",       "source": "abo", "id": "B07B4WH6NM", "faces": 4000,  "tex": 1024, "label": "Rivet contemporary rug"},
-  {"name": "bar_stool",         "source": "abo", "id": "B075ZBW1NL", "faces": 5000,  "tex": 512,  "label": "Rivet mid-century counter stool"},
-  {"name": "mirror_frame",      "source": "abo", "id": "B07RNMNGYF", "faces": 2000,  "tex": 512,  "label": "AmazonBasics rectangular wall mirror"},
-  {"name": "art_black",         "source": "abo", "id": "B073P1BJ8J", "faces": 2000,  "tex": 1024, "label": "Rivet abstract black-and-white print"},
-  {"name": "art_city",          "source": "abo", "id": "B075HRFFRL", "faces": 2000,  "tex": 1024, "label": "Rivet abstract city skyline"},
-  {"name": "art_abstract",      "source": "abo", "id": "B07HSGGG51", "faces": 2000,  "tex": 1024, "label": "Rivet contemporary abstract print"},
-  {"name": "lounge_chair",      "source": "polyhaven", "id": "mid_century_lounge_chair",   "faces": 7000,  "tex": 1024, "label": "Mid Century Lounge Chair"},
-  {"name": "lounge_table",      "source": "polyhaven", "id": "modern_coffee_table_01",     "faces": 5000,  "tex": 1024, "label": "Modern Coffee Table 01"},
-  {"name": "terrace_set",       "source": "polyhaven", "id": "outdoor_table_chair_set_01", "faces": 8000, "tex": 1024, "label": "Outdoor Table Chair Set 01"},
-  {"name": "plant_floor",       "source": "polyhaven", "id": "potted_plant_02",            "faces": 9000, "tex": 1024, "label": "Potted Plant 02"},
-  {"name": "plant_small",       "source": "polyhaven", "id": "potted_plant_04",            "faces": 4000,  "tex": 512,  "label": "Potted Plant 04"}
+  {
+   "name": "bed_master",
+   "source": "abo",
+   "id": "B07B4W5TZF",
+   "faces": 10000,
+   "tex": 1024,
+   "label": "Stone & Beam contemporary bed, walnut + upholstered headboard"
+  },
+  {
+   "name": "bed_guest",
+   "source": "abo",
+   "id": "B075Z1NM6N",
+   "faces": 9000,
+   "tex": 1024,
+   "label": "Rivet Stark modern bed"
+  },
+  {
+   "name": "sofa_sol",
+   "source": "abo",
+   "id": "B07B4ML473",
+   "faces": 8000,
+   "tex": 1024,
+   "label": "Rivet Edgewest low sofa, charcoal"
+  },
+  {
+   "name": "sofa_brisa",
+   "source": "abo",
+   "id": "B07B4G5QD4",
+   "faces": 8000,
+   "tex": 1024,
+   "label": "Rivet Edgewest low sofa, navy"
+  },
+  {
+   "name": "armchair",
+   "source": "abo",
+   "id": "B07B4N273D",
+   "faces": 6000,
+   "tex": 1024,
+   "label": "Rivet Edgewest low armchair"
+  },
+  {
+   "name": "dining_table",
+   "source": "abo",
+   "id": "B07QGWMTDY",
+   "faces": 8000,
+   "tex": 1024,
+   "label": "Rivet Fulton modern dining table"
+  },
+  {
+   "name": "dining_chair",
+   "source": "abo",
+   "id": "B07B7BGYVB",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Rivet Ferry modern dining chair"
+  },
+  {
+   "name": "coffee_table",
+   "source": "abo",
+   "id": "B075Z85K2F",
+   "faces": 6000,
+   "tex": 1024,
+   "label": "Stone & Beam coffee table, wood + metal"
+  },
+  {
+   "name": "nightstand_master",
+   "source": "abo",
+   "id": "B075X3WD5T",
+   "faces": 5000,
+   "tex": 512,
+   "label": "Rivet mid-century nightstand"
+  },
+  {
+   "name": "nightstand_guest",
+   "source": "abo",
+   "id": "B07QD6TXWS",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Rivet Claremont nightstand"
+  },
+  {
+   "name": "desk_master",
+   "source": "abo",
+   "id": "B075ZBW1SN",
+   "faces": 6000,
+   "tex": 1024,
+   "label": "Rivet Ventura mid-century desk"
+  },
+  {
+   "name": "desk_guest",
+   "source": "abo",
+   "id": "B079HXWXXD",
+   "faces": 6000,
+   "tex": 512,
+   "label": "Movian Havel desk"
+  },
+  {
+   "name": "desk_chair_master",
+   "source": "abo",
+   "id": "B076Z2X6M5",
+   "faces": 6000,
+   "tex": 512,
+   "label": "Rivet Vibe swivel office chair"
+  },
+  {
+   "name": "desk_chair_guest",
+   "source": "abo",
+   "id": "B07MKQNY5G",
+   "faces": 5000,
+   "tex": 512,
+   "label": "AmazonBasics modern low-back office chair"
+  },
+  {
+   "name": "wardrobe_master",
+   "source": "abo",
+   "id": "B07JGY5LPJ",
+   "faces": 5000,
+   "tex": 1024,
+   "label": "Movian Loue sliding-door wardrobe"
+  },
+  {
+   "name": "wardrobe_guest",
+   "source": "abo",
+   "id": "B07GFS1VB6",
+   "faces": 5000,
+   "tex": 1024,
+   "label": "Movian Kolva sliding-door wardrobe"
+  },
+  {
+   "name": "tv_console",
+   "source": "abo",
+   "id": "B07RMZ5TG6",
+   "faces": 6000,
+   "tex": 1024,
+   "label": "AmazonBasics TV stand 150 cm"
+  },
+  {
+   "name": "bed_bench",
+   "source": "abo",
+   "id": "B07B4SC9RP",
+   "faces": 4000,
+   "tex": 512,
+   "label": "Stone & Beam contemporary bench"
+  },
+  {
+   "name": "garden_bench",
+   "source": "abo",
+   "id": "B07HSBDCX8",
+   "faces": 4000,
+   "tex": 1024,
+   "label": "Stone & Beam Rylee wooden bench"
+  },
+  {
+   "name": "floor_lamp",
+   "source": "abo",
+   "id": "B073755HVS",
+   "faces": 5000,
+   "tex": 512,
+   "label": "Stone & Beam arc floor lamp"
+  },
+  {
+   "name": "table_lamp",
+   "source": "abo",
+   "id": "B07HK3TMH8",
+   "faces": 2500,
+   "tex": 512,
+   "label": "Rivet modern table lamp"
+  },
+  {
+   "name": "table_lamp_globe",
+   "source": "abo",
+   "id": "B075X1T52N",
+   "faces": 2500,
+   "tex": 512,
+   "label": "Rivet glass globe table lamp"
+  },
+  {
+   "name": "pendant_globes",
+   "source": "abo",
+   "id": "B07376VCCS",
+   "faces": 5000,
+   "tex": 512,
+   "label": "Rivet Eclipse 5-globe pendant"
+  },
+  {
+   "name": "pendant_kitchen",
+   "source": "abo",
+   "id": "B0825CLV7M",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Rivet Scandinavian pendant"
+  },
+  {
+   "name": "rug_sol",
+   "source": "abo",
+   "id": "B07B51WSNJ",
+   "faces": 4000,
+   "tex": 1024,
+   "label": "Rivet geometric rug"
+  },
+  {
+   "name": "rug_brisa",
+   "source": "abo",
+   "id": "B07B4ZBR55",
+   "faces": 4000,
+   "tex": 1024,
+   "label": "Rivet contemporary herringbone rug"
+  },
+  {
+   "name": "rug_bedroom",
+   "source": "abo",
+   "id": "B07B4WH6NM",
+   "faces": 4000,
+   "tex": 1024,
+   "label": "Rivet contemporary rug"
+  },
+  {
+   "name": "bar_stool",
+   "source": "abo",
+   "id": "B075ZBW1NL",
+   "faces": 5000,
+   "tex": 512,
+   "label": "Rivet mid-century counter stool"
+  },
+  {
+   "name": "mirror_frame",
+   "source": "abo",
+   "id": "B07RNMNGYF",
+   "faces": 2000,
+   "tex": 512,
+   "label": "AmazonBasics rectangular wall mirror"
+  },
+  {
+   "name": "art_black",
+   "source": "abo",
+   "id": "B073P1BJ8J",
+   "faces": 2000,
+   "tex": 1024,
+   "label": "Rivet abstract black-and-white print"
+  },
+  {
+   "name": "art_city",
+   "source": "abo",
+   "id": "B075HRFFRL",
+   "faces": 2000,
+   "tex": 1024,
+   "label": "Rivet abstract city skyline"
+  },
+  {
+   "name": "art_abstract",
+   "source": "abo",
+   "id": "B07HSGGG51",
+   "faces": 2000,
+   "tex": 1024,
+   "label": "Rivet contemporary abstract print"
+  },
+  {
+   "name": "lounge_chair",
+   "source": "polyhaven",
+   "id": "mid_century_lounge_chair",
+   "faces": 7000,
+   "tex": 1024,
+   "label": "Mid Century Lounge Chair"
+  },
+  {
+   "name": "lounge_table",
+   "source": "polyhaven",
+   "id": "modern_coffee_table_01",
+   "faces": 5000,
+   "tex": 1024,
+   "label": "Modern Coffee Table 01"
+  },
+  {
+   "name": "terrace_set",
+   "source": "polyhaven",
+   "id": "outdoor_table_chair_set_01",
+   "faces": 8000,
+   "tex": 1024,
+   "label": "Outdoor Table Chair Set 01"
+  },
+  {
+   "name": "plant_floor",
+   "source": "polyhaven",
+   "id": "potted_plant_02",
+   "faces": 9000,
+   "tex": 1024,
+   "label": "Potted Plant 02"
+  },
+  {
+   "name": "plant_small",
+   "source": "polyhaven",
+   "id": "potted_plant_04",
+   "faces": 4000,
+   "tex": 512,
+   "label": "Potted Plant 04"
+  },
+  {
+   "name": "veg_flower_pink",
+   "source": "polypizza",
+   "id": "rHBoS64rRL",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Flower Single (pink)"
+  },
+  {
+   "name": "veg_flower_yellow",
+   "source": "polypizza",
+   "id": "GvfHo0roi3",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Flower Single (yellow)"
+  },
+  {
+   "name": "veg_flower_group",
+   "source": "polypizza",
+   "id": "hfPzQAedOe",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Flower Group"
+  },
+  {
+   "name": "veg_bush_flowers",
+   "source": "polypizza",
+   "id": "U1ymDy8tbY",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Bush with Flowers"
+  },
+  {
+   "name": "veg_bush_berries",
+   "source": "polypizza",
+   "id": "TSbIxkDtxF",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Bush with Berries"
+  },
+  {
+   "name": "veg_bush",
+   "source": "polypizza",
+   "id": "ooG6CkLyE8",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Bush"
+  },
+  {
+   "name": "veg_hedge",
+   "source": "polypizza",
+   "id": "df8uCl1YpK",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Hedge"
+  },
+  {
+   "name": "veg_fern",
+   "source": "polypizza",
+   "id": "jqcanvH7D6",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Fern"
+  },
+  {
+   "name": "veg_tall_grass",
+   "source": "polypizza",
+   "id": "JSIYtscPmP",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Tall Grass"
+  },
+  {
+   "name": "veg_grass",
+   "source": "polypizza",
+   "id": "vUJjrRsFp4",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Grass"
+  },
+  {
+   "name": "veg_violets",
+   "source": "polypizza",
+   "id": "xH5gNlQxAZ",
+   "faces": 3000,
+   "tex": 512,
+   "label": "Quaternius · Plant (violets)"
+  }
  ]
 }

@@ -38,8 +38,8 @@ public static class BuildCasaPatio {
  public static void Generate(){
   Directory.CreateDirectory(Root+"Generated");Directory.CreateDirectory(Root+"Materials/Modern");
   // Render targets are recreated on every run; remove the previous ones instead of accumulating them.
-  foreach(var old in Directory.GetFiles(Root+"Generated").Select(f=>f.Replace('\\','/')).Where(f=>f.EndsWith(".renderTexture")||(f.EndsWith(".mat")&&!new[]{"WorldText.mat","Sky.mat","Pointer.mat","Nube.mat","Estrellas.mat"}.Any(f.EndsWith))))AssetDatabase.DeleteAsset(old);
-  EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);garden.Clear();stops.Clear();descriptions.Clear();converted.Clear();modernMaterials.Clear();zones.Clear();ambientRooms.Clear();outdoorGlow.Clear();dynamicRenderers.Clear();renderTargets=0;
+  foreach(var old in Directory.GetFiles(Root+"Generated").Select(f=>f.Replace('\\','/')).Where(f=>f.EndsWith(".renderTexture")||(f.EndsWith(".mat")&&!new[]{"WorldText.mat","Sky.mat","Pointer.mat","Nube.mat","Estrellas.mat","HudText.mat"}.Any(f.EndsWith))))AssetDatabase.DeleteAsset(old);
+  EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);garden.Clear();stops.Clear();descriptions.Clear();converted.Clear();modernMaterials.Clear();zones.Clear();ambientRooms.Clear();explicitRoom.Clear();outdoorGlow.Clear();dynamicRenderers.Clear();renderTargets=0;
   catalog=JsonUtility.FromJson<ModernCatalog>(File.ReadAllText(Root+"Art/Modern/manifest.json")).items.ToDictionary(i=>i.name);PrepareModernImports();
   font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
   plaster=Mat("Cal cálida",new Color(.93f,.92f,.89f));wood=Mat("Roble natural",new Color(.55f,.32f,.16f));stone=Mat("Piedra caliza",new Color(.61f,.63f,.63f));dark=Mat("Grafito",new Color(.055f,.085f,.09f));brass=Mat("Latón",new Color(.72f,.5f,.21f),.6f);water=Mat("Agua turquesa",new Color(.10f,.52f,.56f),.4f);leaf=Mat("Salvia",new Color(.25f,.38f,.23f));cream=Mat("Lino",new Color(.89f,.85f,.73f));teal=Mat("Bosque",new Color(.23f,.33f,.34f));terra=Mat("Terracota",new Color(.42f,.39f,.35f));white=Mat("Cerámica",new Color(.95f,.94f,.87f));glow=Mat("Luz cálida",new Color(.95f,.93f,.88f));glow.EnableKeyword("_EMISSION");glow.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive;glow.SetColor("_EmissionColor",new Color(1,.78f,.52f)*2.2f);
@@ -50,14 +50,16 @@ public static class BuildCasaPatio {
   textMaterial=new Material(Shader.Find("CasaPatio/WorldText"));textMaterial.mainTexture=font.material.mainTexture;AssetDatabase.CreateAsset(textMaterial,Root+"Generated/WorldText.mat");var atlas=new GameObject("World text atlas").AddComponent<WorldTextAtlas>();atlas.font=font;atlas.material=textMaterial;
   ConfigurePipeline();
   env=new GameObject("ENTRE PATIOS · Ambiente").AddComponent<HouseEnvironment>();env.home=Home;env.homeYaw=HomeYaw;
-  env.sun=new GameObject("Sol").AddComponent<Light>();env.sun.type=LightType.Directional;env.sun.shadows=LightShadows.Soft;env.sun.intensity=1.35f;env.sun.transform.rotation=Quaternion.Euler(52,-30,0);RenderSettings.sun=env.sun;env.sun.renderingLayerMask=-1;
+  env.sun=new GameObject("Sol").AddComponent<Light>();env.sun.type=LightType.Directional;env.sun.shadows=LightShadows.Soft;env.sun.shadowBias=.05f;env.sun.shadowNormalBias=.25f;env.sun.intensity=1.35f;env.sun.transform.rotation=Quaternion.Euler(52,-30,0);RenderSettings.sun=env.sun;env.sun.renderingLayerMask=-1;
   env.moon=new GameObject("Luna").AddComponent<Light>();env.moon.type=LightType.Directional;env.moon.shadows=LightShadows.None;env.moon.color=new Color(.55f,.65f,1);env.moon.intensity=0;env.moon.renderingLayerMask=-1;
   RenderSettings.ambientMode=AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.67f,.75f,.8f);RenderSettings.ambientEquatorColor=new Color(.55f,.60f,.63f);RenderSettings.ambientGroundColor=new Color(.43f,.43f,.40f);RenderSettings.fog=true;RenderSettings.fogColor=new Color(.67f,.77f,.80f);RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogStartDistance=60;RenderSettings.fogEndDistance=180;
-  env.sky=new Material(Shader.Find("Skybox/Procedural"));env.sky.SetFloat("_SunSize",.04f);env.sky.SetFloat("_SunSizeConvergence",6);env.sky.SetColor("_SkyTint",new Color(.5f,.5f,.5f));AssetDatabase.CreateAsset(env.sky,Root+"Generated/Sky.mat");RenderSettings.skybox=env.sky;
+  env.sky=new Material(Shader.Find("CasaPatio/Atmosphere"));env.sky.SetFloat("_SunSize",.04f);env.sky.SetFloat("_SunSizeConvergence",6);env.sky.SetColor("_SkyTint",new Color(.5f,.5f,.5f));AssetDatabase.CreateAsset(env.sky,Root+"Generated/Sky.mat");RenderSettings.skybox=env.sky;
   Ground();BuildHouse("01 · CASA SOL",new Vector3(0,0,-HouseDistance),0,terra,true);BuildHouse("02 · CASA BRISA",new Vector3(0,0,HouseDistance),180,teal,false);Garden();Sky();BuildPlayer();BuildMenu();AudioAndWeather();
   var televisions=UnityEngine.Object.FindObjectsByType<HouseInteraction>().Where(a=>a.kind==InteractionKind.Television).ToArray();
   var sharedPlayer=televisions[0].video;var sharedScreen=televisions[0].indicator.sharedMaterial;
   foreach(var tv in televisions.Skip(1)){UnityEngine.Object.DestroyImmediate(tv.video);tv.video=sharedPlayer;tv.indicator.sharedMaterial=sharedScreen;}
+  var tvAudio=Group("Audio espacial de TV").AddComponent<AudioSource>();tvAudio.playOnAwake=false;tvAudio.spatialBlend=1;tvAudio.volume=.35f;tvAudio.minDistance=1;tvAudio.maxDistance=9;tvAudio.rolloffMode=AudioRolloffMode.Linear;tvAudio.dopplerLevel=0;
+  sharedPlayer.audioOutputMode=VideoAudioOutputMode.AudioSource;sharedPlayer.controlledAudioTrackCount=1;sharedPlayer.EnableAudioTrack(0,true);sharedPlayer.SetTargetAudioSource(0,tvAudio);sharedPlayer.gameObject.AddComponent<TelevisionAudio>().source=tvAudio;
   env.player=player;env.gardenLights=garden.ToArray();env.zones=zones.ToArray();env.interiorRooms=ambientRooms.ToArray();env.outdoorGlow=outdoorGlow.Distinct().ToArray();env.tourStops=stops.ToArray();env.tourDescriptions=descriptions.ToArray();
   foreach(var live in UnityEngine.Object.FindObjectsByType<LiveView>())live.viewer=player.head;
   // Parts that interactions move or scale (blinds, drums, blades) must stay dynamic: static batching would freeze them.
@@ -68,23 +70,26 @@ public static class BuildCasaPatio {
     // Walls, slabs and roofs hide whatever is behind them, so the other house is not drawn from inside one.
     if(renderer.name.StartsWith("Prototipo")||renderer.name.StartsWith("Muro"))flags|=StaticEditorFlags.OccluderStatic;
     GameObjectUtility.SetStaticEditorFlags(renderer.gameObject,flags);}
+  // URP reads a light's rendering layers from its UniversalAdditionalLightData, not from Light.renderingLayerMask:
+  // without this copy every lamp stays on layer 1 and lights nothing indoors.
+  foreach(var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include)){var data=l.GetUniversalAdditionalLightData();data.renderingLayers=(uint)l.renderingLayerMask;data.shadowRenderingLayers=(uint)l.renderingLayerMask;EditorUtility.SetDirty(data);}
   StaticOcclusionCulling.smallestOccluder=1;StaticOcclusionCulling.smallestHole=.25f;StaticOcclusionCulling.Compute();
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Root+"EntrePatios.unity",true)};
   EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(),Root+"EntrePatios.unity");AssetDatabase.SaveAssets();
   Validate();Debug.Log("CASA_PATIO_GENERATED_SUCCESS");
  }
  static void ConfigurePipeline(){
-  var renderer=ScriptableObject.CreateInstance<UniversalRendererData>();AssetDatabase.CreateAsset(renderer,Root+"Generated/QuestRenderer.asset");
-  var pipeline=UniversalRenderPipelineAsset.Create(renderer);pipeline.name="EntrePatios Quest";pipeline.msaaSampleCount=4;pipeline.renderScale=1;pipeline.supportsHDR=false;pipeline.shadowDistance=24;pipeline.shadowCascadeCount=2;pipeline.mainLightShadowmapResolution=2048;pipeline.maxAdditionalLightsCount=8;pipeline.supportsCameraDepthTexture=false;pipeline.supportsCameraOpaqueTexture=false;
-  var pipelineSO=new SerializedObject(pipeline);pipelineSO.FindProperty("m_AdditionalLightsRenderingMode").intValue=1;pipelineSO.FindProperty("m_AdditionalLightShadowsSupported").boolValue=false;
+  var renderer=ScriptableObject.CreateInstance<UniversalRendererData>();renderer.renderingMode=RenderingMode.ForwardPlus;AssetDatabase.CreateAsset(renderer,Root+"Generated/QuestRenderer.asset");
+  var pipeline=UniversalRenderPipelineAsset.Create(renderer);pipeline.name="EntrePatios Quest";pipeline.msaaSampleCount=4;pipeline.renderScale=1;pipeline.supportsHDR=false;pipeline.shadowDistance=55;pipeline.shadowCascadeCount=4;pipeline.mainLightShadowmapResolution=2048;pipeline.maxAdditionalLightsCount=8;pipeline.supportsCameraDepthTexture=false;pipeline.supportsCameraOpaqueTexture=false;
+  var pipelineSO=new SerializedObject(pipeline);pipelineSO.FindProperty("m_AdditionalLightsRenderingMode").intValue=(int)LightRenderingMode.PerPixel;pipelineSO.FindProperty("m_AdditionalLightShadowsSupported").boolValue=true;
   // Rendering layers keep each room's lights on that room's floor and furniture, so light does not bleed through walls.
   pipelineSO.FindProperty("m_SupportsLightLayers").boolValue=true;pipelineSO.ApplyModifiedPropertiesWithoutUndo();
-  AssetDatabase.CreateAsset(pipeline,Root+"Generated/QuestPipeline.asset");GraphicsSettings.defaultRenderPipeline=pipeline;SetAllQuality(pipeline);QualitySettings.vSyncCount=0;QualitySettings.shadowDistance=24;QualitySettings.lodBias=1;
+  AssetDatabase.CreateAsset(pipeline,Root+"Generated/QuestPipeline.asset");GraphicsSettings.defaultRenderPipeline=pipeline;SetAllQuality(pipeline);QualitySettings.vSyncCount=0;QualitySettings.shadowDistance=55;QualitySettings.lodBias=1;
  }
  static void SetAllQuality(UniversalRenderPipelineAsset pipeline){int original=QualitySettings.GetQualityLevel();for(int i=0;i<QualitySettings.names.Length;i++){QualitySettings.SetQualityLevel(i,false);QualitySettings.renderPipeline=pipeline;}QualitySettings.SetQualityLevel(original,false);}
  static void PrepareBuild(){SetAllQuality(AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(Root+"Generated/QuestPipeline.asset"));foreach(var file in Directory.GetFiles(Root+"Audio").Where(f=>(f.EndsWith(".mp3")||f.EndsWith(".ogg"))&&!f.Contains("bark")&&!f.Contains("cat_"))){var importer=(AudioImporter)AssetImporter.GetAtPath(file);var settings=importer.defaultSampleSettings;if(settings.loadType!=AudioClipLoadType.Streaming){settings.loadType=AudioClipLoadType.Streaming;settings.compressionFormat=AudioCompressionFormat.Vorbis;settings.quality=.6f;importer.defaultSampleSettings=settings;importer.SaveAndReimport();}}AssetDatabase.SaveAssets();}
  static Material Mat(string name,Color color,float metal=0,float smooth=-1){string path=Root+"Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,path);}m.color=color;m.SetFloat("_Smoothness",smooth>=0?smooth:metal>0?.65f:.24f);m.SetFloat("_Metallic",metal);m.enableInstancing=true;return m;}
- static void Transparent(Material m,bool on){m.SetFloat("_Surface",on?1:0);m.SetFloat("_Blend",0);m.SetFloat("_SrcBlend",(int)(on?BlendMode.SrcAlpha:BlendMode.One));m.SetFloat("_DstBlend",(int)(on?BlendMode.OneMinusSrcAlpha:BlendMode.Zero));m.SetFloat("_ZWrite",on?0:1);if(on)m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");else m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");m.SetOverrideTag("RenderType",on?"Transparent":"Opaque");m.renderQueue=on?3000:-1;}
+ static void Transparent(Material m,bool on){m.SetFloat("_Surface",on?1:0);m.SetFloat("_Blend",0);m.SetFloat("_SrcBlend",(int)(on?BlendMode.SrcAlpha:BlendMode.One));m.SetFloat("_DstBlend",(int)(on?BlendMode.OneMinusSrcAlpha:BlendMode.Zero));m.SetFloat("_ZWrite",on?0:1);if(on)m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");else m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");m.SetOverrideTag("RenderType",on?"Transparent":"Opaque");m.renderQueue=on?3000:-1;m.SetShaderPassEnabled("ShadowCaster",!on);}
  static GameObject Group(string name,Transform parent=null,Vector3 pos=default){var g=new GameObject(name);g.transform.SetParent(parent,false);g.transform.localPosition=pos;return g;}
  static GameObject Shape(string name,Transform parent,Vector3 pos,Vector3 scale,Material mat,PrimitiveType type=PrimitiveType.Cube,bool collision=true){var g=GameObject.CreatePrimitive(type);g.name=name;g.transform.SetParent(parent,false);g.transform.localPosition=pos;g.transform.localScale=scale;g.GetComponent<Renderer>().sharedMaterial=mat;if(!collision)UnityEngine.Object.DestroyImmediate(g.GetComponent<Collider>());return g;}
  // Axis-aligned box between two corners in the parent's space.
@@ -96,7 +101,7 @@ public static class BuildCasaPatio {
  static GameObject Model(string name,Transform parent,Vector3 pos,float yaw,float width,string category,bool collision=true){
   var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Art/"+category+"/"+name+".fbx");if(!prefab)throw new Exception("Falta modelo: "+name);
   var item=UnityEngine.Object.Instantiate(prefab);item.name=name;item.transform.position=Vector3.zero;item.transform.rotation=Quaternion.identity;item.transform.localScale=Vector3.one;
-  var b=BoundsOf(item);float scale=width/Mathf.Max(b.size.x,.01f);
+  var b=BoundsOf(item);float scale=width/Mathf.Max(name.StartsWith("flower")?b.size.y:b.size.x,.01f);
   foreach(var r in item.GetComponentsInChildren<Renderer>()){
    var mats=r.sharedMaterials;for(int i=0;i<mats.Length;i++){var old=mats[i];string key=category+"_"+(old?old.name:"Default");if(!converted.TryGetValue(key,out var m)){var c=old&&old.HasProperty("_Color")?old.GetColor("_Color"):Color.white;if(category=="Nature"&&(key.Contains("leaf")||key.Contains("grass")))c=new Color(.29f,.47f,.20f);
     if(key.Contains("woodBark"))c=new Color(.38f,.27f,.17f);
@@ -116,7 +121,7 @@ public static class BuildCasaPatio {
    foreach(var m in item.materials.Where(m=>m.pixel&&!string.IsNullOrEmpty(m.albedo))){var texture=(TextureImporter)AssetImporter.GetAtPath(m.albedo);if(texture.filterMode!=FilterMode.Point||texture.mipmapEnabled||texture.textureCompression!=TextureImporterCompression.Uncompressed){texture.filterMode=FilterMode.Point;texture.mipmapEnabled=false;texture.textureCompression=TextureImporterCompression.Uncompressed;texture.SaveAndReimport();}}
   }
  }
- static string ModelPath(string name)=>Root+"Art/"+(name.StartsWith("pet_")?"Pets/":"Modern/")+name+".fbx";
+ static string ModelPath(string name)=>Root+"Art/"+(name.StartsWith("pet_")||name.StartsWith("char_")?"Pets/":"Modern/")+name+".fbx";
  static Material[] ModernMaterials(string name){
   if(modernMaterials.TryGetValue(name,out var cached))return cached;
   var item=catalog[name];var result=new Material[item.materials.Length];
@@ -126,6 +131,7 @@ public static class BuildCasaPatio {
    m.SetTexture("_BaseMap",string.IsNullOrEmpty(d.albedo)?null:AssetDatabase.LoadAssetAtPath<Texture2D>(d.albedo));
    var normal=string.IsNullOrEmpty(d.normal)?null:AssetDatabase.LoadAssetAtPath<Texture2D>(d.normal);m.SetTexture("_BumpMap",normal);if(normal)m.EnableKeyword("_NORMALMAP");else m.DisableKeyword("_NORMALMAP");
    m.SetFloat("_Metallic",d.metallic);m.SetFloat("_Smoothness",d.smoothness);m.enableInstancing=true;Transparent(m,d.transparent);
+   if(name.StartsWith("veg_")&&d.transparent&&!string.IsNullOrEmpty(d.albedo)){Transparent(m,false);m.SetFloat("_AlphaClip",1);m.SetFloat("_Cutoff",.45f);m.EnableKeyword("_ALPHATEST_ON");m.SetFloat("_Cull",0);m.doubleSidedGI=true;}
    // Outdoor fittings: emission is switched on at dusk by HouseEnvironment.
    if(d.emissive){m.EnableKeyword("_EMISSION");m.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive;m.SetColor("_EmissionColor",new Color(.002f,.002f,.002f));outdoorGlow.Add(m);}else m.DisableKeyword("_EMISSION");
    EditorUtility.SetDirty(m);result[i]=m;
@@ -196,7 +202,7 @@ public static class BuildCasaPatio {
     var g=Group("Prototipo · "+data.kind+" · "+data.name+(bucket.Key<0?" · exterior":" · interior "+bucket.Key),p);g.AddComponent<MeshFilter>().sharedMesh=piece;
     var renderer=g.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;
     g.AddComponent<MeshCollider>().sharedMesh=piece;if(data.kind=="floor"||data.kind=="stair")g.AddComponent<Walkable>();
-    if(bucket.Key>=0)roomPieces.Add((renderer,bucket.Key));
+    roomPieces.Add((renderer,bucket.Key));
    }
    if(data.kind=="wall")walls.Add(Rect.MinMaxRect(vertices.Min(v=>v.x),vertices.Min(v=>v.z),vertices.Max(v=>v.x),vertices.Max(v=>v.z)));
   }
@@ -206,8 +212,8 @@ public static class BuildCasaPatio {
   for(int i=0;i<walls.Count;i++)for(int j=i+1;j<walls.Count;j++){var a=walls[i];var b=walls[j];
    float gx=Mathf.Max(b.xMin-a.xMax,a.xMin-b.xMax),gz=Mathf.Max(b.yMin-a.yMax,a.yMin-b.yMax);
    float oz0=Mathf.Max(a.yMin,b.yMin),oz1=Mathf.Min(a.yMax,b.yMax),ox0=Mathf.Max(a.xMin,b.xMin),ox1=Mathf.Min(a.xMax,b.xMax);
-   if(gx>-.001f&&gx<.012f&&oz1-oz0>.05f){float x=Mathf.Abs(b.xMin-a.xMax)<Mathf.Abs(a.xMin-b.xMax)?(a.xMax+b.xMin)/2:(a.xMin+b.xMax)/2;Box("Esquinero",p,new Vector3(x-.02f,0,oz0-.003f),new Vector3(x+.02f,5.6f,oz1+.003f),plaster,false);}
-   else if(gz>-.001f&&gz<.012f&&ox1-ox0>.05f){float z=Mathf.Abs(b.yMin-a.yMax)<Mathf.Abs(a.yMin-b.yMax)?(a.yMax+b.yMin)/2:(a.yMin+b.yMax)/2;Box("Esquinero",p,new Vector3(ox0-.003f,0,z-.02f),new Vector3(ox1+.003f,5.6f,z+.02f),plaster,false);}
+   if(gx>-.001f&&gx<.012f&&oz1-oz0>.05f){float x=Mathf.Abs(b.xMin-a.xMax)<Mathf.Abs(a.xMin-b.xMax)?(a.xMax+b.xMin)/2:(a.xMin+b.xMax)/2;for(int lv=0;lv<2;lv++)SplitBox("Esquinero",p,new Vector3(x-.02f,lv*2.85f,oz0-.003f),new Vector3(x+.02f,lv==0?2.85f:5.6f,oz1+.003f),plaster,lv,2,false);}
+   else if(gz>-.001f&&gz<.012f&&ox1-ox0>.05f){float z=Mathf.Abs(b.yMin-a.yMax)<Mathf.Abs(a.yMin-b.yMax)?(a.yMax+b.yMin)/2:(a.yMin+b.yMax)/2;for(int lv=0;lv<2;lv++)SplitBox("Esquinero",p,new Vector3(ox0-.003f,lv*2.85f,z-.02f),new Vector3(ox1+.003f,lv==0?2.85f:5.6f,z+.02f),plaster,lv,0,false);}
   }
   for(int level=0;level<2;level++){
    var storey=Group(level==0?"Planta baja":"Planta alta",p,new Vector3(0,level*3,0)).transform;FurnishLevel(storey,name,accent,level,sol);
@@ -218,6 +224,8 @@ public static class BuildCasaPatio {
   Box("Franja de entrepiso",p,new Vector3(-3.9f,2.73f,-7.87f),new Vector3(6.2f,2.95f,-7.78f),dark);
   // Ground-floor entrance is reached beside and under the exterior stair.
   FloorBox("Acceso bajo escalera",p,new Vector3(-9.6f,-.03f,-9.6f),new Vector3(-4.0f,.04f,-7.78f),stone);
+  // Sidewalk along the rest of the facade, from the stair access to the east path, meeting the parking.
+  FloorBox("Acera frontal",p,new Vector3(-4.0f,-.03f,-9.4f),new Vector3(9.6f,.04f,-7.78f),stone);
   // The prototype's first riser is 0.29 m; a 0.13 m landing evens it out with the 0.167 m risers above.
   FloorBox("Descanso inferior escalera",p,new Vector3(-6.2f,-.03f,-17.7f),new Vector3(-3.9f,.13f,-15.8f),stone);
   Stop(p,new Vector3(-5.05f,.2f,-16.6f),0,name+" · Escalera a planta alta");
@@ -233,13 +241,8 @@ public static class BuildCasaPatio {
   // Clothesline in the private patio, behind the open laundry bay.
   foreach(var x in new[]{-5.60f,-3.24f}){Box("Poste tendedero",p,new Vector3(x-.03f,0,9.22f),new Vector3(x+.03f,1.9f,9.28f),dark);Box("Travesaño tendedero",p,new Vector3(x-.02f,1.82f,8.85f),new Vector3(x+.02f,1.86f,9.65f),dark,false);}
   for(int k=0;k<3;k++){float z=8.95f+k*.3f;Box("Tendedero · cuerda",p,new Vector3(-5.57f,1.82f,z-.008f),new Vector3(-3.27f,1.836f,z+.008f),cream,false);Box("Ropa tendida",p,new Vector3(-5.2f+k*.55f,1.25f,z-.01f),new Vector3(-4.75f+k*.55f,1.82f,z+.01f),k%2==0?white:accent,false);}
-  AssignLightLayers(p);
-  foreach(var (renderer,key) in roomPieces){int level=key/8,room=key%8;renderer.renderingLayerMask=RoomBit(level,room)|(level==0&&room==4?1u:0);}
-  // Interior ambient per room: the room's own wall, floor and ceiling faces plus everything furnished inside it.
-  for(int level=0;level<2;level++){var storey=p.Find(level==0?"Planta baja":"Planta alta");var circuits=storey.GetComponentsInChildren<LightCircuit>();
-   for(int room=0;room<5;room++){int key=level*8+room;
-    var renderers=roomPieces.Where(x=>x.key==key).Select(x=>x.renderer).Concat(storey.GetComponentsInChildren<Renderer>(true).Where(r=>!(r is ParticleSystemRenderer)&&RoomNear(r.bounds.center)==room)).ToArray();
-    ambientRooms.Add(new AmbientRoom{house=p,level=level,renderers=renderers,circuits=circuits.Where(c=>c.lights.Any(l=>Room(l.transform.position)==room)).ToArray()});}}
+  foreach(var (renderer,key) in roomPieces)explicitRoom[renderer]=key;
+  AssignRooms(p);
   p.position=position;p.rotation=Quaternion.Euler(0,angle,0);p.localScale=Vector3.one;
  }
  // Both houses park the same sedan; Casa Brisa's uses a slate-blue copy of the Kenney colour atlas.
@@ -252,7 +255,8 @@ public static class BuildCasaPatio {
  static void SecretButton(Transform p,GameObject car){
   var b=BoundsOf(car);var g=Shape("Botón misterioso",p,new Vector3(b.center.x+.45f,b.min.y+b.size.y*.32f,b.min.z-.008f),new Vector3(.045f,.045f,.018f),dark,PrimitiveType.Cylinder);g.transform.localRotation=Quaternion.Euler(90,0,0);
   Shape("Anillo",g.transform,new Vector3(0,.3f,0),new Vector3(1.25f,.4f,1.25f),brass,PrimitiveType.Cylinder,false);
-  var a=Action(g,InteractionKind.Secret,"¿?","✦ AURA FARMING ✦");var audio=g.AddComponent<AudioSource>();audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/aura_farmer.mp3");audio.spatialBlend=0;audio.volume=.75f;audio.playOnAwake=false;a.sound=audio;
+  Text("aura farming",p,new Vector3(b.center.x+.45f,b.min.y+b.size.y*.32f+.12f,b.min.z-.04f),.023f,Color.white);
+  var a=Action(g,InteractionKind.Secret,"aura farming","aura farming");var audio=g.AddComponent<AudioSource>();audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/aura_farmer.mp3");audio.spatialBlend=0;audio.volume=.75f;audio.playOnAwake=false;a.sound=audio;
  }
  static void Bollard(Transform p,Vector3 pos){Furn("bollard",p,pos,0);var l=Group("Luz de baliza",p,pos+Vector3.up*.75f).AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1,.78f,.52f);l.intensity=.9f;l.range=3.6f;l.shadows=LightShadows.None;l.renderingLayerMask=1;garden.Add(l);}
  // Rooms of one storey in house-local metres. Each room gets its own rendering layer so its lights stay inside it.
@@ -284,28 +288,59 @@ public static class BuildCasaPatio {
  }
  // Room of a point just in front of a face: -1 outside the house, on the open terrace or above the ceiling.
  static int AmbientKey(Vector3 q){if(q.y>5.65f||q.y<-.05f)return -1;int room=Room(q);if(room<0||room==5)return -1;return (q.y>=2.85f?1:0)*8+room;}
- // Room of an object, looking 30 cm around it when it sits inside a wall (fillers, frames, switches).
- static int RoomNear(Vector3 c){int r=Room(c);if(r>=0)return r==5?-1:r;foreach(var d in new[]{Vector3.right,Vector3.left,Vector3.forward,Vector3.back}){r=Room(c+d*.3f);if(r>=0)return r==5?-1:r;}return -1;}
  static uint RoomBit(int level,int room)=>1u<<(1+level*6+room);
  static uint StoreyBits(int level){uint m=0;for(int r=0;r<6;r++)m|=RoomBit(level,r);return m;}
- static void AssignLightLayers(Transform house){
-  foreach(var r in house.GetComponentsInChildren<Renderer>(true))r.renderingLayerMask=uint.MaxValue;
-  for(int level=0;level<2;level++){
-   var storey=house.Find(level==0?"Planta baja":"Planta alta");
-   // Ground-floor laundry and terrace are open to the garden, so garden lights (layer 0) reach them too.
-   uint Mask(int room)=>room<0?StoreyBits(level)|1u:RoomBit(level,room)|(level==0&&room>=4?1u:0);
-   foreach(var r in storey.GetComponentsInChildren<Renderer>(true))r.renderingLayerMask=Mask(Room(r.bounds.center));
-   foreach(var l in storey.GetComponentsInChildren<Light>(true)){int room=Room(l.transform.position);l.renderingLayerMask=(int)(garden.Contains(l)?1u|(room>=0?RoomBit(level,room):0):room<0?StoreyBits(level):RoomBit(level,room));}
+ // Surfaces outside every room: lit by the sun, moon and garden lights (layer 0) and the terrace lights only.
+ static uint Exterior=>1u|RoomBit(0,5)|RoomBit(1,5);
+ // Faces whose room is known when they are built (prototype faces, halves of split walls): level*8+room, -1 outside.
+ static readonly Dictionary<Renderer,int> explicitRoom=new();
+ // Rooms an object belongs to: its own room, or every room within 30 cm when it sits inside a wall (doors, frames).
+ static int[] RoomsAround(Vector3 c){int r=Room(c);if(r>=0)return new[]{r};var set=new List<int>();foreach(var d in new[]{Vector3.right,Vector3.left,Vector3.forward,Vector3.back}){r=Room(c+d*.3f);if(r>=0&&!set.Contains(r))set.Add(r);}return set.ToArray();}
+ // Rendering layers keep each room's lights inside it; ambient groups let a room's switches set its brightness.
+ // Objects shared by two rooms (doors, frames) are lit by both and take the brighter room's ambient.
+ static void AssignRooms(Transform house){
+  var storeys=new[]{house.Find("Planta baja"),house.Find("Planta alta")};
+  var groups=new Dictionary<string,(int level,int[] rooms,List<Renderer> list)>();
+  foreach(var r in house.GetComponentsInChildren<Renderer>(true)){
+   if(r is ParticleSystemRenderer)continue;
+   int level;int[] rooms;
+   if(explicitRoom.TryGetValue(r,out int k)){if(k<0){r.renderingLayerMask=Exterior;continue;}level=k/8;rooms=new[]{k%8};}
+   else{
+    var c=house.InverseTransformPoint(r.bounds.center);int storey=r.transform.IsChildOf(storeys[1])?1:r.transform.IsChildOf(storeys[0])?0:-1;
+    if(storey<0&&(c.y<-.3f||c.y>5.75f)){r.renderingLayerMask=Exterior;continue;}
+    level=storey>=0?storey:c.y>=2.85f?1:0;rooms=RoomsAround(c);
+   }
+   if(rooms.Length==0){r.renderingLayerMask=Exterior;continue;}
+   uint mask=0;foreach(var room in rooms)mask|=RoomBit(level,room);if(rooms.Contains(5)||(level==0&&rooms.Contains(4)))mask|=1u;
+   r.renderingLayerMask=mask;
+   var ambient=rooms.Where(x=>x!=5).OrderBy(x=>x).ToArray();if(ambient.Length==0)continue;
+   string key=level+":"+string.Join(",",ambient);
+   if(!groups.TryGetValue(key,out var g))groups[key]=g=(level,ambient,new List<Renderer>());g.list.Add(r);
   }
+  for(int level=0;level<2;level++)foreach(var l in storeys[level].GetComponentsInChildren<Light>(true)){int room=Room(house.InverseTransformPoint(l.transform.position));l.renderingLayerMask=(int)(garden.Contains(l)?1u|(room>=0?RoomBit(level,room):0):room<0?StoreyBits(level):RoomBit(level,room));}
+  var circuits=house.GetComponentsInChildren<LightCircuit>(true);
+  int LightLevel(Light l)=>l.transform.IsChildOf(storeys[1])?1:0;
+  // One ambient per room (the open plan included), so its brightness varies smoothly; local light comes from each lamp.
+  foreach(var g in groups.Values){var lit=circuits.Where(c=>c.lights.Any(l=>l&&LightLevel(l)==g.level&&g.rooms.Contains(Room(house.InverseTransformPoint(l.transform.position))))).ToArray();
+   // Where several switches share a room the ambient is kept to 30 %, so each switch's own lamps clearly mark its area.
+   ambientRooms.Add(new AmbientRoom{house=house,level=g.level,renderers=g.list.ToArray(),circuits=lit,share=lit.Length>1?.3f:1});}
  }
+ // A wall block cut along `axis` into two halves, each lit as part of the room its outer face looks into.
+ static void SplitBox(string name,Transform p,Vector3 min,Vector3 max,Material mat,int level,int axis,bool collision=true){
+  float mid=(min[axis]+max[axis])/2;
+  for(int side=0;side<2;side++){var a=min;var b=max;if(side==0)b[axis]=mid;else a[axis]=mid;
+   var half=Box(name,p,a,b,mat,collision);var probe=(a+b)/2;probe[axis]+=(side==0?-1:1)*((b[axis]-a[axis])/2+.3f);
+   int room=Room(probe);explicitRoom[half.GetComponent<Renderer>()]=room<0?-1:level*8+room;}
+ }
+ static int buildLevel;
  static void LaundryTerraceWall(Transform p){
   // Prototype wall [186952] (x -0.80..-0.65, z 2.67..4.42 before scaling) with a 0.95 m doorway on each storey.
   // Upstairs it stops at the ceiling (5.70 m) so it never pokes through the sloping roof.
   float x0=-.80f*S,x1=-.65f*S,z0=2.67f*S,z1=4.42f*S+.008f,d0=6.35f,d1=7.30f;
   for(int level=0;level<2;level++){float b=level*3,top=level==0?3:5.7f;
-   Box("Muro lavandería-terraza",p,new Vector3(x0,b,z0),new Vector3(x1,top,d0),plaster);
-   Box("Muro lavandería-terraza",p,new Vector3(x0,b,d1),new Vector3(x1,top,z1),plaster);
-   Box("Muro lavandería-terraza · dintel",p,new Vector3(x0,b+2.10f,d0),new Vector3(x1,top,d1),plaster);
+   SplitBox("Muro lavandería-terraza",p,new Vector3(x0,b,z0),new Vector3(x1,top,d0),plaster,level,0);
+   SplitBox("Muro lavandería-terraza",p,new Vector3(x0,b,d1),new Vector3(x1,top,z1),plaster,level,0);
+   SplitBox("Muro lavandería-terraza · dintel",p,new Vector3(x0,b+2.10f,d0),new Vector3(x1,top,d1),plaster,level,0);
   }
  }
  static void GuardRail(Transform p,Vector3 pos,float length,float yaw){var root=Group("Baranda de balcón",p,pos);root.transform.localRotation=Quaternion.Euler(0,yaw,0);
@@ -315,9 +350,9 @@ public static class BuildCasaPatio {
  }
  // Fills the part of an enlarged prototype opening that the door leaf does not need. It overlaps the wall
  // it continues by 2 cm and is 4 mm thicker than it, so no seam of light shows at the joint.
- static void Filler(Transform p,Vector3 min,Vector3 max){var s=max-min;if(s.x<s.z){min.x-=.002f;max.x+=.002f;}else{min.z-=.002f;max.z+=.002f;}Box("Relleno de vano",p,min,max,plaster);}
+ static void Filler(Transform p,Vector3 min,Vector3 max){var s=max-min;int axis=s.x<s.z?0:2;min[axis]-=.002f;max[axis]+=.002f;SplitBox("Relleno de vano",p,min,max,plaster,buildLevel,axis);}
  static void FurnishLevel(Transform p,string name,Material accent,int level,bool sol){
-  Material fronts=sol?wood:sage;
+  Material fronts=sol?wood:sage;buildLevel=level;
   // Finished floors, one per room so each room receives its own lights.
   FloorBox("Piso sala",p,new Vector3(-5.95f,0,-7.52f),new Vector3(-.595f,F,-1.02f),porcelain);
   FloorBox("Piso comedor y cocina",p,new Vector3(-5.95f,0,-1.02f),new Vector3(-1.36f,F,4.5475f),porcelain);
@@ -343,14 +378,17 @@ public static class BuildCasaPatio {
   if(level==1)Window(p,new Vector3(-3.665f,1.515f,7.65f),4.57f,1.15f,180);
   Living(p,sol,accent);Kitchen(p,fronts);Bathroom(p);MasterBedroom(p,accent);GuestBedroom(p);Laundry(p);Terrace(p,level);
   // Lights: each wall plate has an on/off rocker and a dimmer knob; the fittings' glow follows the circuit.
-  var living=RoomLight(p,new Vector3(-3.3f,2.585f,-4.4f));var dining=PendantLight(p,new Vector3(-3.3f,1.70f,-1.45f));
+  // Open plan: stronger, wider lamps carry the local light; the shared ambient only fills in (see AssignRooms).
+  var living=RoomLight(p,new Vector3(-3.3f,2.585f,-4.4f),7f,4.2f);var dining=PendantLight(p,new Vector3(-3.3f,1.70f,-1.45f));
   Switch(p,new Vector3(-4.0f,1.2f,-7.52f),0,"Sala y comedor",new[]{living.light,dining},PendantGlow(diningPendant).Append(living.panel).ToArray());
-  var kitchen=RoomLight(p,new Vector3(-4.4f,2.585f,3.3f));var island=PendantLight(p,new Vector3(-3.33f,1.70f,2.36f));
+  var kitchen=RoomLight(p,new Vector3(-4.4f,2.585f,3.3f),7f,4.2f);var island=PendantLight(p,new Vector3(-3.33f,1.70f,2.36f));
   Switch(p,new Vector3(-1.36f,1.2f,1.3f),-90,"Cocina",new[]{kitchen.light,island},PendantGlow(islandPendant).Append(kitchen.panel).ToArray());
-  var hall=RoomLight(p,new Vector3(.38f,2.585f,-.2f),3.8f,1.6f);
+  var hall=RoomLight(p,new Vector3(.38f,2.585f,-.2f),5f,3f);
   var master=RoomLight(p,new Vector3(2.8f,2.585f,-4.3f));Switch(p,new Vector3(1.32f,1.2f,-1.1475f),180,"Dormitorio principal",new[]{master.light},new[]{master.panel});
   var guest=RoomLight(p,new Vector3(3.65f,2.585f,1.85f));Switch(p,new Vector3(1.36f,1.2f,.38f),90,"Dormitorio",new[]{guest.light},new[]{guest.panel});
-  var bath=RoomLight(p,new Vector3(0,2.585f,2.3f),4,1.8f);Switch(p,new Vector3(-.1f,1.2f,.6375f),180,"Baño y pasillo",new[]{bath.light,hall.light},new[]{bath.panel,hall.panel,bathMirrorLight});
+  Switch(p,new Vector3(-.1f,1.2f,.6375f),180,"Pasillo",new[]{hall.light},new[]{hall.panel});
+  // Bathroom switch inside the bathroom, on the latch side of the door.
+  var bath=RoomLight(p,new Vector3(0,2.585f,2.3f),4,1.8f);Switch(p,new Vector3(-.1f,1.2f,.8925f),0,"Baño",new[]{bath.light},new[]{bath.panel,bathMirrorLight});
   var laundry=RoomLight(p,new Vector3(-3.6f,2.585f,6.2f),4.2f,1.8f);Switch(p,new Vector3(-2.8f,1.2f,4.8025f),0,"Lavandería",new[]{laundry.light},new[]{laundry.panel});
   var plaque=Group("Identidad de la casa",p,new Vector3(-2.64f,2.30f,-7.83f));Shape("Placa",plaque.transform,Vector3.zero,new Vector3(2,.32f,.03f),dark);Text(name+(level==0?" · PB":" · P1"),plaque.transform,new Vector3(0,0,-.022f),.078f,new Color(.95f,.83f,.56f));
   foreach(var z in new[]{-3.55f,-5.25f})Shape("Enchufe",p,new Vector3(-.60f,.30f,z),new Vector3(.012f,.08f,.08f),white);
@@ -384,7 +422,7 @@ public static class BuildCasaPatio {
   var zone=Group("Zona de caricia",g.transform);zone.layer=9;var box=g.GetComponent<BoxCollider>();var hit=zone.AddComponent<BoxCollider>();hit.center=box.center+Vector3.up*.08f;hit.size=box.size+new Vector3(.35f,.30f,.35f);
   var a=Action(g,InteractionKind.Pet,title,description);a.movingPart=parts.FirstOrDefault(t=>t.name=="Tail");a.head=parts.FirstOrDefault(t=>t.name=="Head");a.idleWag=idleWag;
   var clip=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+sound+".mp3");if(!clip)return a;
-  var audio=g.AddComponent<AudioSource>();audio.clip=clip;audio.spatialBlend=1;audio.rolloffMode=AudioRolloffMode.Linear;audio.minDistance=1;audio.maxDistance=10;audio.volume=.8f;audio.playOnAwake=false;a.sound=audio;return a;
+  var audio=g.AddComponent<AudioSource>();audio.clip=clip;audio.spatialBlend=1;audio.rolloffMode=AudioRolloffMode.Linear;audio.minDistance=1;audio.maxDistance=10;audio.volume=.50f;audio.dopplerLevel=0;audio.playOnAwake=false;a.sound=audio;return a;
  }
  static void Living(Transform p,bool sol,Material accent){
   // The sofa faces the TV wall and leaves a 1.5 m route from the entrance along the west wall.
@@ -554,10 +592,10 @@ public static class BuildCasaPatio {
   if(!blind)return;
   var slats=Group("Persiana plegable",t,new Vector3(0,height/2-.03f,.17f));for(int i=0;i<12;i++)Shape("Lama",slats.transform,new Vector3(0,-i*height/12,0),new Vector3(width-.06f,.040f,.06f),cream,PrimitiveType.Cube,false);
   Shape("Cabezal persiana",t,new Vector3(0,height/2,.17f),new Vector3(width,.05f,.07f),aluminium,PrimitiveType.Cube,false);
-  var pull=Shape("Control persiana",t,new Vector3(width/2+.07f,-.24f,.17f),new Vector3(.05f,.18f,.05f),brass);var a=Action(pull,InteractionKind.Blind,"Persiana · plegar/desplegar");a.movingPart=slats.transform;a.active=true;
+  var pull=Shape("Control persiana",t,new Vector3(width/2-.16f,-.24f,.24f),new Vector3(.05f,.18f,.05f),brass);pull.layer=9;pull.GetComponent<BoxCollider>().size=new Vector3(1.8f,1.3f,1.6f);var a=Action(pull,InteractionKind.Blind,"Persiana · plegar/desplegar");a.movingPart=slats.transform;a.active=true;
  }
- static (Light light,Renderer panel) RoomLight(Transform p,Vector3 pos,float range=4.8f,float intensity=2.4f){var panel=Shape("Panel LED",p,pos,new Vector3(.60f,.03f,.60f),glow,PrimitiveType.Cube,false).GetComponent<Renderer>();dynamicRenderers.Add(panel);var g=Group("Luz regulable",p,pos-Vector3.up*.15f);var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1,.86f,.68f);l.intensity=intensity;l.range=range;l.shadows=LightShadows.None;return (l,panel);}
- static Light PendantLight(Transform p,Vector3 pos){var g=Group("Luz colgante",p,pos);var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1,.80f,.58f);l.intensity=1.6f;l.range=3.5f;l.shadows=LightShadows.None;return l;}
+ static (Light light,Renderer panel) RoomLight(Transform p,Vector3 pos,float range=4.8f,float intensity=2.4f){var panel=Shape("Panel LED",p,pos,new Vector3(.60f,.03f,.60f),glow,PrimitiveType.Cube,false).GetComponent<Renderer>();dynamicRenderers.Add(panel);var g=Group("Luz regulable",p,pos-Vector3.up*.15f);var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1,.90f,.78f);l.intensity=intensity;l.range=range;l.shadows=LightShadows.None;return (l,panel);}  // soft point light: spot cones and low-resolution shadows drew hard cuts
+ static Light PendantLight(Transform p,Vector3 pos){var g=Group("Luz colgante",p,pos);var l=g.AddComponent<Light>();l.type=LightType.Point;l.color=new Color(1,.80f,.58f);l.intensity=2.4f;l.range=4.5f;l.shadows=LightShadows.None;return l;}
  // Pendant globes glow through their own albedo, so only the white glass lights up.
  static Renderer[] PendantGlow(GameObject pendant){
   var source=ModernMaterials("pendant_globes")[0];string path=Root+"Materials/Modern/pendant_globes_glow.mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -579,7 +617,7 @@ public static class BuildCasaPatio {
  }
  // Wall-mounted TV; facing is the direction the screen looks.
  static void TV(Transform p,Vector3 pos,float facing,float width){var g=Group("TV interactivo",p,pos);g.transform.localRotation=Quaternion.Euler(0,facing+180,0);Shape("Marco TV",g.transform,Vector3.zero,new Vector3(width,width*.575f,.045f),dark);var screen=Shape("Pantalla",g.transform,new Vector3(0,0,-.024f),new Vector3(width*.97f,width*.55f,1),dark,PrimitiveType.Quad,false);var rt=new RenderTexture(640,360,0);rt.name="TV "+(++renderTargets).ToString("D2");AssetDatabase.CreateAsset(rt,Root+"Generated/"+rt.name+".renderTexture");var m=new Material(Shader.Find("Universal Render Pipeline/Unlit"));m.SetTexture("_BaseMap",rt);AssetDatabase.CreateAsset(m,Root+"Generated/"+rt.name+".mat");screen.GetComponent<Renderer>().sharedMaterial=m;
-  var video=g.AddComponent<VideoPlayer>();video.clip=AssetDatabase.LoadAssetAtPath<VideoClip>(Root+"Audio/EntrePatios.webm");video.renderMode=VideoRenderMode.RenderTexture;video.targetTexture=rt;video.isLooping=true;video.playOnAwake=false;video.audioOutputMode=VideoAudioOutputMode.None;
+  var video=g.AddComponent<VideoPlayer>();video.clip=AssetDatabase.LoadAssetAtPath<VideoClip>(Root+"Audio/tvVideo.webm");video.renderMode=VideoRenderMode.RenderTexture;video.targetTexture=rt;video.isLooping=true;video.playOnAwake=false;video.audioOutputMode=VideoAudioOutputMode.None;
   var a=Action(g,InteractionKind.Television,"Televisor · reproducir/pausar");a.video=video;a.indicator=screen.GetComponent<Renderer>();a.indicator.enabled=false;
  }
  // Mirror: a fixed camera on the glass looks straight out, so the reflection shows what faces the mirror.
@@ -588,7 +626,7 @@ public static class BuildCasaPatio {
   var v=g.AddComponent<LiveView>();v.mirror=true;v.surface=s.GetComponent<Renderer>();v.viewCamera=ViewCamera("Reflejo",v.surface,new Vector2Int(208,320),true);
   var cam=v.viewCamera.transform;cam.SetParent(g.transform,false);cam.localPosition=new Vector3(0,0,-.04f);cam.localRotation=Quaternion.Euler(0,180,0);v.viewCamera.fieldOfView=64;
  }
- static Camera ViewCamera(string name,Renderer screen,Vector2Int size,bool mirror){var cam=new GameObject(name+" Camera").AddComponent<Camera>();cam.enabled=false;cam.nearClipPlane=.05f;cam.farClipPlane=40;cam.stereoTargetEye=StereoTargetEyeMask.None;var data=cam.GetUniversalAdditionalCameraData();data.renderShadows=false;var rt=new RenderTexture(size.x,size.y,16);rt.name=name+" "+(++renderTargets).ToString("D2");AssetDatabase.CreateAsset(rt,Root+"Generated/"+rt.name+".renderTexture");cam.targetTexture=rt;var mat=new Material(Shader.Find("Universal Render Pipeline/Unlit"));mat.SetTexture("_BaseMap",rt);if(mirror){mat.SetTextureScale("_BaseMap",new Vector2(-1,1));mat.SetTextureOffset("_BaseMap",new Vector2(1,0));}AssetDatabase.CreateAsset(mat,Root+"Generated/"+rt.name+".mat");screen.sharedMaterial=mat;return cam;}
+ static Camera ViewCamera(string name,Renderer screen,Vector2Int size,bool mirror){var cam=new GameObject(name+" Camera").AddComponent<Camera>();cam.enabled=false;cam.nearClipPlane=.05f;cam.farClipPlane=40;cam.stereoTargetEye=StereoTargetEyeMask.None;cam.cullingMask=~((1<<2)|(1<<9)|(1<<10));var data=cam.GetUniversalAdditionalCameraData();data.allowXRRendering=false;data.renderShadows=false;var rt=new RenderTexture(size.x,size.y,16);rt.name=name+" "+(++renderTargets).ToString("D2");AssetDatabase.CreateAsset(rt,Root+"Generated/"+rt.name+".renderTexture");cam.targetTexture=rt;var mat=new Material(Shader.Find("Universal Render Pipeline/Unlit"));mat.SetTexture("_BaseMap",rt);if(mirror){mat.SetTextureScale("_BaseMap",new Vector2(-1,1));mat.SetTextureOffset("_BaseMap",new Vector2(1,0));}AssetDatabase.CreateAsset(mat,Root+"Generated/"+rt.name+".mat");screen.sharedMaterial=mat;return cam;}
  static void Stop(Transform p,Vector3 pos,float yaw,string description){var g=Group("Estación · "+description,p,pos);g.transform.localRotation=Quaternion.Euler(0,yaw,0);stops.Add(g.transform);descriptions.Add(description);}
  static void Garden(){
   var p=Group("JARDÍN COMPARTIDO · Fuente y descanso").transform;
@@ -602,7 +640,17 @@ public static class BuildCasaPatio {
   Shape("Agua del plato",p,new Vector3(0,1.17f,0),new Vector3(.95f,.01f,.95f),water,PrimitiveType.Cylinder,false);
   // Recorded fountain, audible only near the plaza.
   var audio=Group("Sonido de fuente",p,new Vector3(0,.8f,0)).AddComponent<AudioSource>();audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/fountain_water.ogg");audio.loop=true;audio.playOnAwake=true;audio.spatialBlend=1;audio.volume=.55f;audio.rolloffMode=AudioRolloffMode.Linear;audio.minDistance=1.5f;audio.maxDistance=11;audio.dopplerLevel=0;
-  for(int side=-1;side<=1;side+=2){for(int z=-1;z<=1;z+=2){Shape("Jardinera",p,new Vector3(side*3.5f,.20f,z*2.7f),new Vector3(1.35f,.4f,.9f),terra);Model("plant_bush",p,new Vector3(side*3.5f,.4f,z*2.7f),0,1.20f,"Nature",false);Model(z<0?"flower_purpleA":"flower_yellowA",p,new Vector3(side*3.2f,.4f,z*2.5f),0,.40f,"Nature",false);}}
+  var soil=Mat("Tierra de jardinera",new Color(.12f,.09f,.065f));
+  for(int side=-1;side<=1;side+=2)for(int z=-1;z<=1;z+=2){
+   Vector3 at=new Vector3(side*3.5f,0,z*2.7f);
+   Shape("Jardinera",p,at+Vector3.up*.20f,new Vector3(1.35f,.4f,.9f),stone);
+   Shape("Tierra",p,at+Vector3.up*.402f,new Vector3(1.23f,.018f,.78f),soil,PrimitiveType.Cube,false);
+   // Quaternius flowers (CC0): a tulip group in the middle, single tulips and lilies around it, violets at the edge.
+   int bed=(side+1)+(z+1)/2;
+   Veg("veg_flower_group",p,at+new Vector3(0,.411f,0),.46f,bed*70);
+   foreach(var (dx,dz,n) in new[]{(-.42f,-.2f,"veg_flower_pink"),(.42f,.2f,"veg_flower_pink"),(.42f,-.22f,"veg_flower_yellow"),(-.42f,.22f,"veg_flower_yellow")})Veg(n,p,at+new Vector3(dx,.411f,dz),.36f+((int)(dx*10+dz*7+bed)&3)*.03f,bed*40+dx*200);
+   foreach(var dx in new[]{-.18f,.2f})Veg("veg_violets",p,at+new Vector3(dx,.411f,z*.27f),.09f,bed*33+dx*300);
+  }
   // Pergola rest area in the east garden, between the plaza and the side path.
   Floor("Deck del descanso",p,new Vector3(7.3f,.07f,0),new Vector3(4.2f,.12f,5),deck);
   for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)Shape("Pilar pérgola",p,new Vector3(7.3f+x*1.85f,1.5f,z*2.25f),new Vector3(.14f,3,.14f),wood);
@@ -615,30 +663,66 @@ public static class BuildCasaPatio {
   // Lamp posts beside the side paths and bollards along the walk between the two patios.
   for(int side=-1;side<=1;side+=2)for(int z=-19;z<=19;z+=19){var at=new Vector3(side*11.7f,0,z);Shape("Poste de luz",p,at+Vector3.up*1.65f,new Vector3(.09f,3.3f,.09f),dark);Shape("Farol",p,at+Vector3.up*3.22f,new Vector3(.42f,.13f,.42f),lantern,PrimitiveType.Cylinder,false);GardenLight(p,at+Vector3.up*3.05f,2,8);}
   foreach(var z in new[]{-8.2f,-5.2f,5.2f,8.2f})foreach(var x in new[]{-1.55f,1.55f})Bollard(p,new Vector3(x,0,z));
+  GardenPlants(p);
   Stop(null,new Vector3(2.35f,.12f,-2f),-45,"Fuente central · patios conectados y descanso bajo pérgola");
  }
+ // Vegetation scaled to a target height; small plants cast no shadows.
+ static GameObject Veg(string name,Transform p,Vector3 pos,float height,float yaw){var g=Furn(name,p,pos,yaw,false);g.transform.localScale=Vector3.one*(height/Height(name));foreach(var r in g.GetComponentsInChildren<Renderer>())r.shadowCastingMode=height<.7f?ShadowCastingMode.Off:ShadowCastingMode.On;return g;}
+ // Shared garden planting: flowering shrubs along the side walls, low hedges at the edge of each private patio,
+ // shrubs at the pergola, and tufts of grass and ferns across the lawn (kept off paths, plaza and deck).
+ static void GardenPlants(Transform p){
+  var rng=new System.Random(11);float R()=>(float)rng.NextDouble();
+  string[] shrubs={"veg_bush_flowers","veg_bush","veg_bush_berries"};int k=0;
+  for(int side=-1;side<=1;side+=2)for(float z=-33;z<=33;z+=6){if(Mathf.Abs(Mathf.Abs(z)-19)<1.5f)continue;var n=shrubs[k++%3];Veg(n,p,new Vector3(side*(13.4f-R()*.5f),0,z+R()*2-1),n=="veg_bush"?1.05f:.9f+R()*.25f,R()*360);}
+  for(int s=-1;s<=1;s+=2)foreach(var x in new[]{-8.4f,-7.2f,-6.0f,-4.8f,-3.6f,-2.4f,2.4f,3.6f})Veg("veg_hedge",p,new Vector3(x,0,s*8.95f),.62f,s>0?0:180);
+  foreach(var at in new[]{new Vector3(4.9f,0,3.1f),new Vector3(9.7f,0,3.1f),new Vector3(4.9f,0,-3.1f),new Vector3(9.7f,0,-3.1f)})Veg(k++%2==0?"veg_bush_flowers":"veg_bush_berries",p,at,.85f,R()*360);
+  bool Clear(Vector3 q)=>!(Mathf.Abs(q.x)<4.9f&&Mathf.Abs(q.z)<4f)&&Mathf.Abs(q.x)>1.6f&&!(q.x>4.7f&&q.x<9.8f&&Mathf.Abs(q.z)<3.2f)&&!(Mathf.Abs(q.x)>9.3f&&Mathf.Abs(q.x)<11.3f)&&Mathf.Abs(q.x)<14.1f&&!(Mathf.Abs(q.x)>11.3f&&Mathf.Abs(Mathf.Abs(q.z)-19)<1f)&&(Mathf.Abs(q.z)<8.4f||Mathf.Abs(q.x)>11.3f)&&!(q.x<-6f&&Mathf.Abs(q.z)<1.2f);
+  int placed=0;for(int i=0;i<600&&placed<110;i++){var q=new Vector3(R()*28-14,0,R()*56-28);if(!Clear(q))continue;placed++;
+   float roll=R();if(roll<.45f)Veg("veg_grass",p,q,.28f+R()*.14f,R()*360);else if(roll<.75f)Veg("veg_tall_grass",p,q,.42f+R()*.2f,R()*360);else if(roll<.9f)Veg("veg_fern",p,q,.38f+R()*.15f,R()*360);else Veg("veg_violets",p,q,.08f,R()*360);}
+ }
  static void GardenLight(Transform p,Vector3 pos,float intensity,float range){var l=Group("Luz de jardín",p,pos).AddComponent<Light>();l.color=new Color(1,.76f,.47f);l.intensity=intensity;l.range=range;l.type=LightType.Point;l.shadows=LightShadows.None;l.renderingLayerMask=1;garden.Add(l);}
- // Low-poly clouds drifting around the site and a star dome that fades in at night.
+ // Minecraft clouds: a periodic field of 12 × 12 m cells, 4 m thick, 72 m up, built as 8 × 8-cell tiles that drift
+ // together with the wind and wrap seamlessly (HouseEnvironment). Shapes come from two octaves of tiling value noise.
+ const int CloudField=40,CloudTile=8;const float CloudCell=12,CloudThickness=4,CloudHeight=72;
  static void Sky(){
-  var root=Group("Cielo · nubes low poly");env.clouds=root.transform;var rng=new System.Random(21);float R()=>(float)rng.NextDouble();
-  for(int i=0;i<24;i++){float angle=R()*360,distance=60+R()*110,height=40+R()*35;
-   var c=Furn("cloud_"+"abc"[i%3],root.transform,Quaternion.Euler(0,angle,0)*Vector3.forward*distance+Vector3.up*height,R()*360,false);c.transform.localScale=Vector3.one*(.8f+R()*1.1f);
-   foreach(var r in c.GetComponentsInChildren<Renderer>()){r.sharedMaterial=cloud;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;}}
-  var stars=Group("Cielo · estrellas");stars.transform.rotation=Quaternion.Euler(-90,0,0);var ps=stars.AddComponent<ParticleSystem>();
-  var main=ps.main;main.loop=false;main.duration=1;main.playOnAwake=true;main.startLifetime=1e6f;main.startSpeed=0;main.startSize=new ParticleSystem.MinMaxCurve(.7f,1.8f);main.maxParticles=500;main.simulationSpace=ParticleSystemSimulationSpace.Local;
-  var emission=ps.emission;emission.rateOverTime=0;emission.SetBursts(new[]{new ParticleSystem.Burst(0,480)});
-  var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Hemisphere;shape.radius=300;shape.radiusThickness=0;
-  var mat=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",0);mat.SetFloat("_SrcBlend",(int)BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(int)BlendMode.One);mat.SetFloat("_ZWrite",0);mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");mat.renderQueue=3000;mat.SetColor("_BaseColor",new Color(1,1,1,0));AssetDatabase.CreateAsset(mat,Root+"Generated/Estrellas.mat");
-  var pr=stars.GetComponent<ParticleSystemRenderer>();pr.sharedMaterial=mat;pr.shadowCastingMode=ShadowCastingMode.Off;env.starMaterial=mat;
+  var root=Group("Cielo · nubes Minecraft");env.clouds=root.transform;env.cloudField=CloudField*CloudCell;
+  var rng=new System.Random(37);
+  float[,] Lattice(int n){var l=new float[n,n];for(int i=0;i<n;i++)for(int j=0;j<n;j++)l[i,j]=(float)rng.NextDouble();return l;}
+  float Noise(float[,] l,float x,float y){int n=l.GetLength(0);float fx=x*n/CloudField,fy=y*n/CloudField;int x0=Mathf.FloorToInt(fx),y0=Mathf.FloorToInt(fy);float tx=Mathf.SmoothStep(0,1,fx-x0),ty=Mathf.SmoothStep(0,1,fy-y0);
+   float L(int a,int b)=>l[((a%n)+n)%n,((b%n)+n)%n];return Mathf.Lerp(Mathf.Lerp(L(x0,y0),L(x0+1,y0),tx),Mathf.Lerp(L(x0,y0+1),L(x0+1,y0+1),tx),ty);}
+  var coarse=Lattice(8);var fine=Lattice(20);var filled=new bool[CloudField,CloudField];
+  for(int x=0;x<CloudField;x++)for(int z=0;z<CloudField;z++)filled[x,z]=Noise(coarse,x,z)*.68f+Noise(fine,x,z)*.32f>.585f;
+  bool Filled(int x,int z)=>filled[((x%CloudField)+CloudField)%CloudField,((z%CloudField)+CloudField)%CloudField];
+  for(int tx=0;tx<CloudField/CloudTile;tx++)for(int tz=0;tz<CloudField/CloudTile;tz++){
+   var vertices=new List<Vector3>();var normals=new List<Vector3>();var triangles=new List<int>();
+   void Quad(Vector3 a,Vector3 b,Vector3 c,Vector3 d,Vector3 n){if(Vector3.Dot(Vector3.Cross(b-a,c-a),n)<0){var t=b;b=d;d=t;}int i=vertices.Count;vertices.AddRange(new[]{a,b,c,d});normals.AddRange(new[]{n,n,n,n});triangles.AddRange(new[]{i,i+1,i+2,i,i+2,i+3});}
+   for(int cx=0;cx<CloudTile;cx++)for(int cz=0;cz<CloudTile;cz++){int x=tx*CloudTile+cx,z=tz*CloudTile+cz;if(!filled[x,z])continue;
+    float x0=cx*CloudCell,x1=x0+CloudCell,z0=cz*CloudCell,z1=z0+CloudCell,y0=0,y1=CloudThickness;
+    Quad(new Vector3(x0,y1,z0),new Vector3(x1,y1,z0),new Vector3(x1,y1,z1),new Vector3(x0,y1,z1),Vector3.up);
+    Quad(new Vector3(x0,y0,z0),new Vector3(x1,y0,z0),new Vector3(x1,y0,z1),new Vector3(x0,y0,z1),Vector3.down);
+    if(!Filled(x+1,z))Quad(new Vector3(x1,y0,z0),new Vector3(x1,y1,z0),new Vector3(x1,y1,z1),new Vector3(x1,y0,z1),Vector3.right);
+    if(!Filled(x-1,z))Quad(new Vector3(x0,y0,z0),new Vector3(x0,y1,z0),new Vector3(x0,y1,z1),new Vector3(x0,y0,z1),Vector3.left);
+    if(!Filled(x,z+1))Quad(new Vector3(x0,y0,z1),new Vector3(x1,y0,z1),new Vector3(x1,y1,z1),new Vector3(x0,y1,z1),Vector3.forward);
+    if(!Filled(x,z-1))Quad(new Vector3(x0,y0,z0),new Vector3(x1,y0,z0),new Vector3(x1,y1,z0),new Vector3(x0,y1,z0),Vector3.back);}
+   if(vertices.Count==0)continue;
+   string path=Root+"Generated/Nubes_"+tx+"_"+tz+".asset";var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);if(!mesh){mesh=new Mesh();AssetDatabase.CreateAsset(mesh,path);}
+   mesh.Clear();mesh.name="Nubes "+tx+" "+tz;mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetTriangles(triangles,0);mesh.RecalculateBounds();EditorUtility.SetDirty(mesh);
+   var g=Group("Nubes "+tx+"·"+tz,root.transform,new Vector3((tx*CloudTile-CloudField/2)*CloudCell,CloudHeight,(tz*CloudTile-CloudField/2)*CloudCell));g.layer=2;
+   g.AddComponent<MeshFilter>().sharedMesh=mesh;var r=g.AddComponent<MeshRenderer>();r.sharedMaterial=cloud;r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;r.lightProbeUsage=LightProbeUsage.Off;
+  }
  }
  static ParticleSystem Particles(string name,Transform p,Vector3 pos,Color color,float count,float life,float size){var g=Group(name,p,pos);var ps=g.AddComponent<ParticleSystem>();var main=ps.main;main.startColor=color;main.startSize=size;main.startLifetime=life;main.maxParticles=1500;var emission=ps.emission;emission.rateOverTime=count;var renderer=g.GetComponent<ParticleSystemRenderer>();var mat=AssetDatabase.LoadAssetAtPath<Material>(Root+"Materials/Partículas.mat");if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",0);mat.SetFloat("_SrcBlend",(int)BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(int)BlendMode.OneMinusSrcAlpha);mat.SetFloat("_ZWrite",0);mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");mat.renderQueue=3000;AssetDatabase.CreateAsset(mat,Root+"Materials/Partículas.mat");}renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;return ps;}
  static void BuildPlayer(){var root=Group("Visitante · Quest + PC",null,Home);root.transform.rotation=Quaternion.Euler(0,HomeYaw,0);var body=root.AddComponent<CharacterController>();body.radius=.23f;body.height=1.75f;body.center=new Vector3(0,.875f,0);body.stepOffset=.24f;body.skinWidth=.025f;root.layer=2;
   player=root.AddComponent<HousePlayer>();var head=Group("Main Camera",root.transform,new Vector3(0,1.65f,0));head.tag="MainCamera";var cam=head.AddComponent<Camera>();cam.nearClipPlane=.05f;cam.farClipPlane=400;cam.fieldOfView=75;cam.GetUniversalAdditionalCameraData().renderPostProcessing=false;head.AddComponent<AudioListener>();player.head=head.transform;
   player.leftHand=Group("Mano izquierda",root.transform).transform;player.rightHand=Group("Mano derecha",root.transform).transform;
   foreach(var hand in new[]{player.leftHand,player.rightHand}){var g=Shape("Mando",hand,new Vector3(0,0,.025f),new Vector3(.06f,.055f,.13f),dark,PrimitiveType.Capsule,false);g.layer=2;Shape("Punta",hand,new Vector3(0,0,.12f),new Vector3(.018f,.018f,.018f),glow,PrimitiveType.Sphere,false);}
-  var pointer=Group("Puntero y arco de teletransporte");player.pointer=pointer.AddComponent<LineRenderer>();player.pointer.sharedMaterial=new Material(Shader.Find("Universal Render Pipeline/Unlit"));player.pointer.sharedMaterial.color=new Color(.5f,1,.85f);AssetDatabase.CreateAsset(player.pointer.sharedMaterial,Root+"Generated/Pointer.mat");player.pointer.startWidth=.006f;player.pointer.endWidth=.003f;player.pointer.positionCount=2;player.pointer.useWorldSpace=true;player.pointer.shadowCastingMode=ShadowCastingMode.Off;
+  var pointer=Group("Puntero de interacción");pointer.layer=2;player.pointer=pointer.AddComponent<LineRenderer>();player.pointer.enabled=false;player.pointer.sharedMaterial=new Material(Shader.Find("Universal Render Pipeline/Unlit"));player.pointer.sharedMaterial.color=new Color(.95f,.92f,.78f);AssetDatabase.CreateAsset(player.pointer.sharedMaterial,Root+"Generated/Pointer.mat");player.pointer.startWidth=.0025f;player.pointer.endWidth=.0015f;player.pointer.positionCount=2;player.pointer.useWorldSpace=true;player.pointer.shadowCastingMode=ShadowCastingMode.Off;
   player.teleportMarker=Shape("Destino de teletransporte",null,Vector3.zero,new Vector3(.60f,.018f,.60f),water,PrimitiveType.Cylinder,false).transform;player.teleportMarker.gameObject.SetActive(false);
-  player.hint=Text("",head.transform,new Vector3(0,-.24f,1.2f),.026f,new Color(.75f,1,.90f));env.status=Text("",head.transform,new Vector3(0,-.39f,1.5f),.023f,Color.white);
+  // HUD lines: drawn over everything (an object right in front of the face can no longer hide them) and closer to the eyes.
+  var hud=new Material(textMaterial){name="HudText"};hud.SetFloat("_ZTest",(float)CompareFunction.Always);hud.renderQueue=4000;AssetDatabase.CreateAsset(hud,Root+"Generated/HudText.mat");
+  player.hint=Text("",head.transform,new Vector3(0,-.17f,.85f),.018f,new Color(.75f,1,.90f));env.status=Text("",head.transform,new Vector3(0,-.27f,.9f),.014f,Color.white);
+  player.hint.GetComponent<Renderer>().sharedMaterial=hud;env.status.GetComponent<Renderer>().sharedMaterial=hud;
+  foreach(var t in root.GetComponentsInChildren<Transform>())t.gameObject.layer=2;root.AddComponent<InteractionPrompts>();
  }
  static void Button(Transform p,string label,Vector3 pos,float width,InteractionKind kind,int arg=0){var g=Group(label,p,pos);Shape("Botón",g.transform,Vector3.zero,new Vector3(width,.21f,.06f),teal);Text(label,g.transform,new Vector3(0,0,-.035f),width<.5f?.034f:.042f,Color.white);var a=Action(g,kind,label);a.parameter=arg;}
  static void BuildMenu(){var menu=Group("Menú inmersivo · ENTRE PATIOS");env.menu=menu;menu.transform.position=player.head.position+player.head.forward*2.3f-Vector3.up*.15f;menu.transform.rotation=Quaternion.LookRotation(player.head.forward);var p=menu.transform;
@@ -647,9 +731,9 @@ public static class BuildCasaPatio {
   // Presets jump to a time of day; the clock then keeps running and the songs follow it.
   Button(p,"AMANECER",new Vector3(-.78f,.23f,0),.48f,InteractionKind.Day,0);Button(p,"DÍA",new Vector3(-.26f,.23f,0),.48f,InteractionKind.Day,1);Button(p,"ANOCHECER",new Vector3(.26f,.23f,0),.48f,InteractionKind.Day,2);Button(p,"NOCHE",new Vector3(.78f,.23f,0),.48f,InteractionKind.Day,3);
   Button(p,"LLUVIA",new Vector3(-.70f,-.06f,0),.62f,InteractionKind.Rain);Button(p,"MÚSICA",new Vector3(0,-.06f,0),.62f,InteractionKind.Music);Button(p,"VISTA DRON",new Vector3(.70f,-.06f,0),.62f,InteractionKind.Drone);
-  Button(p,"SIGUIENTE",new Vector3(-.53f,-.35f,0),.95f,InteractionKind.Tour);Button(p,"EXPLORAR",new Vector3(.53f,-.35f,0),.95f,InteractionKind.Menu);
+  Button(p,"EXPLORAR",new Vector3(0,-.35f,0),1.80f,InteractionKind.Menu);
   foreach(var t in menu.GetComponentsInChildren<Transform>())t.gameObject.layer=9;
-  env.tourText=Text("Recorrido libre o visita por estaciones",p,new Vector3(0,-.58f,0),.025f,new Color(.73f,.84f,.81f));Text("Gatillo: activar  ·  Grip: puertas  ·  B: menú\nPC: WASD · clic der. mirar · E usar · Tab menú · T viajar",p,new Vector3(0,-.80f,0),.023f,Color.white);
+  env.tourText=Text("Camina físicamente para explorar",p,new Vector3(0,-.58f,0),.025f,new Color(.73f,.84f,.81f));Text("Gatillo: activar · Grip: jalar · A: menú · B: salir del dron\nPC: WASD · clic der. mirar · E usar · Tab menú · Esc: salir del dron",p,new Vector3(0,-.80f,0),.023f,Color.white);
  }
  static void AudioAndWeather(){env.music=env.gameObject.AddComponent<AudioSource>();env.music.loop=false;env.music.volume=.23f;env.music.playOnAwake=false;env.musicClips=new[]{"dawn","noon","sunset","night"}.Select(n=>AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+n+".mp3")).ToArray();
   // Rain is silent until the menu turns it on; HouseEnvironment fades it and muffles it under a roof.
@@ -661,12 +745,23 @@ public static class BuildCasaPatio {
    var shape=ps.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(size.x,size.y,.1f);ps.transform.rotation=Quaternion.Euler(90,0,0);
    var renderer=ps.GetComponent<ParticleSystemRenderer>();renderer.renderMode=ParticleSystemRenderMode.Stretch;renderer.lengthScale=3;renderer.velocityScale=.06f;rain.Add(ps);}
   env.rain=rain.ToArray();
+  var confetti=Particles("aura farming · confeti",null,Vector3.zero,Color.white,0,4,.045f);confetti.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+  var cm=confetti.main;cm.loop=false;cm.duration=.1f;cm.playOnAwake=false;cm.simulationSpace=ParticleSystemSimulationSpace.World;cm.startLifetime=new ParticleSystem.MinMaxCurve(2.5f,4f);cm.startSpeed=new ParticleSystem.MinMaxCurve(1,2.4f);cm.gravityModifier=.25f;cm.maxParticles=180;cm.startRotation3D=true;
+  var colors=new Gradient();colors.SetKeys(new[]{new GradientColorKey(new Color(1,.75f,.2f),0),new GradientColorKey(new Color(.9f,.2f,.8f),.35f),new GradientColorKey(new Color(.3f,.8f,1),.7f),new GradientColorKey(Color.white,1)},new[]{new GradientAlphaKey(1,0),new GradientAlphaKey(1,1)});cm.startColor=new ParticleSystem.MinMaxGradient(colors){mode=ParticleSystemGradientMode.RandomColor};
+  var ce=confetti.emission;ce.rateOverTime=0;ce.SetBursts(new[]{new ParticleSystem.Burst(0,160)});var cs=confetti.shape;cs.shapeType=ParticleSystemShapeType.Sphere;cs.radius=.8f;
+  var rotation=confetti.rotationOverLifetime;rotation.enabled=true;rotation.z=new ParticleSystem.MinMaxCurve(-5,5);
+  var cr=confetti.GetComponent<ParticleSystemRenderer>();cr.renderMode=ParticleSystemRenderMode.Mesh;var cube=GameObject.CreatePrimitive(PrimitiveType.Cube);cr.mesh=cube.GetComponent<MeshFilter>().sharedMesh;UnityEngine.Object.DestroyImmediate(cube);confetti.gameObject.layer=2;env.auraConfetti=confetti;
+  // Steve (Minecraft, CC BY 4.0) dances the "6-7" in front of the visitor while aura farming lasts.
+  var steve=Furn("char_steve",null,Vector3.zero,0,false);steve.name="Steve · aura farming";var dance=steve.AddComponent<SteveDance>();var parts=steve.GetComponentsInChildren<Transform>();
+  Transform Part(string n)=>parts.First(t=>t.name==n);dance.head=Part("Head");dance.body=Part("Body");dance.armLeft=Part("ArmLeft");dance.armRight=Part("ArmRight");dance.legLeft=Part("LegLeft");dance.legRight=Part("LegRight");
+  foreach(var r in steve.GetComponentsInChildren<Renderer>())dynamicRenderers.Add(r);steve.SetActive(false);env.dancer=dance;
+
  }
  [MenuItem("Entre Patios/2. Validar escena")]
  public static void Validate(){
   var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.path!=Root+"EntrePatios.unity")EditorSceneManager.OpenScene(Root+"EntrePatios.unity");
   var actions=UnityEngine.Object.FindObjectsByType<HouseInteraction>(FindObjectsInactive.Include);var report=new List<string>{"ENTRE PATIOS - Validación de escena",DateTime.UtcNow.ToString("u")};
-  foreach(InteractionKind kind in Enum.GetValues(typeof(InteractionKind))){int count=actions.Count(a=>a.kind==kind);report.Add(kind+": "+count);if(kind!=InteractionKind.Home&&count==0)throw new Exception("Interacción ausente: "+kind);}
+  foreach(InteractionKind kind in Enum.GetValues(typeof(InteractionKind))){int count=actions.Count(a=>a.kind==kind);report.Add(kind+": "+count);if(kind!=InteractionKind.Home&&kind!=InteractionKind.Tour&&count==0)throw new Exception("Interacción ausente: "+kind);}
   foreach(var a in actions){if(a.kind==InteractionKind.Television&&(a.video==null||a.video.clip==null))throw new Exception("TV sin video");}
   var e=UnityEngine.Object.FindAnyObjectByType<HouseEnvironment>();if(e.tourStops.Length<12||e.musicClips.Any(c=>c==null)||e.player==null||e.rainAudio.clip==null)throw new Exception("Configuración incompleta");
   if(e.rainAudio.playOnAwake)throw new Exception("La lluvia no debe sonar al iniciar");
@@ -681,9 +776,9 @@ public static class BuildCasaPatio {
  }
  [MenuItem("Entre Patios/3. Compilar APK Quest")]
  public static void BuildAndroid(){PrepareBuild();ConfigureAndroid();Validate();Directory.CreateDirectory("Builds/Quest");var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Root+"EntrePatios.unity"},locationPathName="Builds/Quest/EntrePatios.apk",target=BuildTarget.Android,options=BuildOptions.None});File.WriteAllText("Documentation/android-build.txt",report.summary.result+"\n"+report.summary.totalSize+" bytes\n"+report.summary.totalTime);if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Android build failed: "+report.summary.result);Debug.Log("QUEST_APK_BUILD_SUCCESS");}
- public static void BuildLinux(){PrepareBuild();EditorSceneManager.OpenScene(Root+"EntrePatios.unity");PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone,ScriptingImplementation.Mono2x);var desktopXR=UnityEditor.XR.Management.XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Standalone);desktopXR.InitManagerOnStart=false;EditorUtility.SetDirty(desktopXR);foreach(var loader in desktopXR.Manager.activeLoaders.ToArray())desktopXR.Manager.TryRemoveLoader(loader);EditorUtility.SetDirty(desktopXR.Manager);AssetDatabase.SaveAssets();Validate();Directory.CreateDirectory("Builds/Linux");var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Root+"EntrePatios.unity"},locationPathName="Builds/Linux/EntrePatios.x86_64",target=BuildTarget.StandaloneLinux64,options=BuildOptions.None});if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Linux build failed");}
+ public static void BuildLinux(){PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneLinux64,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneLinux64,new[]{GraphicsDeviceType.Vulkan});PrepareBuild();EditorSceneManager.OpenScene(Root+"EntrePatios.unity");PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone,ScriptingImplementation.Mono2x);var desktopXR=UnityEditor.XR.Management.XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Standalone);desktopXR.InitManagerOnStart=false;EditorUtility.SetDirty(desktopXR);foreach(var loader in desktopXR.Manager.activeLoaders.ToArray())desktopXR.Manager.TryRemoveLoader(loader);EditorUtility.SetDirty(desktopXR.Manager);AssetDatabase.SaveAssets();Validate();Directory.CreateDirectory("Builds/Linux");var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Root+"EntrePatios.unity"},locationPathName="Builds/Linux/EntrePatios.x86_64",target=BuildTarget.StandaloneLinux64,options=BuildOptions.None});if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Linux build failed");}
  public static void Review(){Generate();Capture();}
- public static void ReviewAndBuild(){Generate();Capture();NavigationAudit.Run();HumanScaleAudit.Run();BuildLinux();}
+ public static void ReviewAndBuild(){Generate();Capture();NavigationAudit.Run();HumanScaleAudit.Run();InteractionAudit.Run();BuildLinux();}
  // House-local point to world, for Casa Sol (sol) or the rotated Casa Brisa.
  static Vector3 W(Vector3 local,bool sol=true)=>sol?local+new Vector3(0,0,-HouseDistance):new Vector3(-local.x,local.y,HouseDistance-local.z);
  public static void Capture(){EditorSceneManager.OpenScene(Root+"EntrePatios.unity");Directory.CreateDirectory("Documentation/Previews");foreach(var f in Directory.GetFiles("Documentation/Previews","*.png"))File.Delete(f);var cam=UnityEngine.Object.FindAnyObjectByType<HousePlayer>().head.GetComponent<Camera>();cam.stereoTargetEye=StereoTargetEyeMask.None;cam.transform.SetParent(null);var e=UnityEngine.Object.FindAnyObjectByType<HouseEnvironment>();e.menu.SetActive(false);cam.useOcclusionCulling=false;
