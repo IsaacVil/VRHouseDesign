@@ -25,16 +25,16 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Glow: 0.08000658
+    - _Glow: 0.119904
     - _Night: 0
     m_Colors:
-    - _BeltColor: {r: 0.70000243, g: 0.7999996, b: 0.91999835, a: 1}
-    - _GlowColor: {r: 0.950001, g: 0.9499965, b: 0.89999217, a: 1}
-    - _GroundColor: {r: 0.56050414, g: 0.7340009, b: 0.9274982, a: 1}
-    - _HorizonColor: {r: 0.6400045, g: 0.80000085, b: 0.94999796, a: 1}
+    - _BeltColor: {r: 0.79725295, g: 0.8, b: 0.86164826, a: 1}
+    - _GlowColor: {r: 0.9986265, g: 0.8624724, b: 0.62769186, a: 1}
+    - _GroundColor: {r: 0.5286394, g: 0.58740234, b: 0.6539562, a: 1}
+    - _HorizonColor: {r: 0.58132976, g: 0.62997365, b: 0.67851317, a: 1}
     - _MoonDirection: {r: 0.45399058, g: 0.87747014, b: -0.15472162, a: 0}
-    - _SunColor: {r: 1, g: 0.96, b: 0.88, a: 1}
-    - _SunDirection: {r: -0.06268065, g: 0.9828713, b: -0.1733066, a: 0}
-    - _TopColor: {r: 0.11000185, g: 0.36000124, b: 0.7999996, a: 1}
+    - _SunColor: {r: 1, g: 0.83388543, b: 0.7137581, a: 1}
+    - _SunDirection: {r: 0.9459673, g: 0.31933558, b: -0.056307573, a: 0}
+    - _TopColor: {r: 0.2300605, g: 0.34616488, b: 0.5148, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
